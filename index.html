@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Softball Pro Premium V2.2.0</title>
+    <title>Softball Pro Premium V2.3.0</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .base {
@@ -43,7 +43,7 @@
             <div class="text-center">
                 <span class="text-5xl">🏟️</span>
                 <h2 class="text-2xl font-black text-slate-900 mt-2">SOFTBALL</h2>
-                <p class="text-xs text-slate-400 mt-1">Registra tus ligas y estadísticas de forma segura y privada</p><p class="text-xs text-blue-600">Versión 2.2.0</p>
+                <p class="text-xs text-slate-400 mt-1">Registra tus ligas y estadísticas de forma segura y privada</p><p class="text-xs text-blue-600">Versión 2.3.0</p>
             </div>
 
             <div class="space-y-4">
@@ -120,13 +120,13 @@
         </div>
     </nav>
 
-    <aside id="sidebar"><div class="brand">⚾ SOFTBALL PRO <small>SPORT EDITION · V2.2</small></div><div class="side-label">COMPETICIÓN</div><button data-view="anotar" class="selected" onclick="vistaPro('anotar')">▣ &nbsp; Anotar encuentro</button><button data-view="stats" onclick="vistaPro('stats')">▥ &nbsp; Historial y estadísticas</button><button data-view="gestion" onclick="vistaPro('gestion')">♜ &nbsp; Equipos y calendario</button><div class="side-label">ADMINISTRACIÓN</div><button data-view="perfil" onclick="vistaPro('perfil')">⚙ &nbsp; Personalizar equipo</button><button onclick="exportar()">↓ &nbsp; Respaldo JSON</button><button onclick="csv()">↓ &nbsp; Excel / CSV</button><button onclick="window.print()">▤ &nbsp; Imprimir / PDF</button><button onclick="document.body.classList.toggle('oscuro')">◐ &nbsp; Modo oscuro</button></aside>
+    <aside id="sidebar"><div class="brand">⚾ SOFTBALL PRO <small>SPORT EDITION · V2.3</small></div><div class="side-label">COMPETICIÓN</div><button data-view="anotar" class="selected" onclick="vistaPro('anotar')">▣ &nbsp; Anotar encuentro</button><button data-view="stats" onclick="vistaPro('stats')">▥ &nbsp; Historial y estadísticas</button><button data-view="gestion" onclick="vistaPro('gestion')">♜ &nbsp; Equipos y calendario</button><div class="side-label">ADMINISTRACIÓN</div><button data-view="perfil" onclick="vistaPro('perfil')">⚙ &nbsp; Personalizar equipo</button><button onclick="exportar()">↓ &nbsp; Respaldo JSON</button><button onclick="csv()">↓ &nbsp; Excel / CSV</button><button onclick="window.print()">▤ &nbsp; Imprimir / PDF</button><button onclick="document.body.classList.toggle('oscuro')">◐ &nbsp; Modo oscuro</button></aside>
     <div id="workspace" class="container mx-auto p-4 max-w-7xl space-y-6">
     <section id="perfil-pro" class="hidden bg-white rounded-2xl border p-5 space-y-4"><h2 class="text-xl font-black">Personaliza tu aplicación</h2><p class="text-sm text-slate-500">Tu identidad se guarda en tu cuenta, sin afectar a otros usuarios.</p><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><label>Nombre de tu equipo<input id="pro-equipo" maxlength="80" class="block w-full border rounded-lg p-3" placeholder="Ej. Los Amigos"></label><label>Nombre de la liga<input id="pro-liga" maxlength="80" class="block w-full border rounded-lg p-3" placeholder="Ej. Liga de Softball"></label><label>Color principal<input id="pro-color" type="color" class="block h-12 w-full border rounded-lg"></label></div><button class="probtn" onclick="guardarPerfilPro()">Guardar personalización</button><button class="probtn" onclick="vistaPro('anotar')">Volver al encuentro</button><p id="perfil-msg" role="status" class="text-sm"></p></section>
         <div class="sport-heading"><div><span class="sport-kicker">CENTRO DE COMPETICIÓN</span><h2 id="sport-title">Anotar encuentro</h2><p>Control de juego y estadísticas en tiempo real</p></div><span class="sport-edition">SPORT / 02</span></div><div class="toolbar-pro"><button class="probtn" onclick="deshacer()">↶ Deshacer jugada</button><button class="probtn" onclick="vistaPro('perfil')">⚙ Personalizar</button><button class="probtn" onclick="vistaPro('anotar')">Anotar</button><span id="sync" role="status">Conectando…</span></div>
         <section id="extra" class="hidden bg-white rounded-xl border p-4 space-y-3"><h2 class="font-black text-xl">Gestión deportiva</h2><div class="flex flex-wrap gap-2"><input id="liga" class="border p-2" placeholder="Liga"><input id="entradas" type="number" min="1" max="30" class="border p-2 w-24"><button class="probtn" onclick="ajustes()">Guardar ajustes</button></div><div class="flex gap-2"><input id="equipoNuevo" class="border p-2" placeholder="Nuevo equipo"><button class="probtn" onclick="altaEquipo()">Agregar equipo</button><button class="probtn" onclick="generarCalendario()">Generar todos contra todos</button></div><div id="equiposLista"></div><div id="calendarioLista"></div><h3 class="font-bold">Encuentros archivados</h3><div id="archivoLista"></div></section>
 
-        <div id="seccion-pestaña-anotar" class="space-y-6">
+        <div id="seccion-pestaña-anotar" class="space-y-6"><section class="bg-white rounded-2xl p-4 border mb-4" id="reglas-pro"><h3 class="font-bold text-lg">Reglamento y sustituciones</h3><div class="flex flex-wrap gap-2 items-center mt-2"><select id="modalidad" onchange="cambiarReglamento(this.value)" class="border rounded p-2"><option value="beisbol">Béisbol · 9 entradas</option><option value="softball">Softball · 7 entradas</option></select><select id="equipo-cambio" class="border rounded p-2"><option value="visitante">Visitante</option><option value="local">Local</option></select><button class="probtn" onclick="sustituirBateador()">Sustituir bateador</button><button class="probtn" onclick="cambiarPitcher()">Cambiar pitcher</button><button class="probtn" onclick="foulPro()">Foul</button></div><div id="pitchers-pro" class="text-sm mt-3"></div><div id="cambios-pro" class="text-xs mt-2 max-h-32 overflow-auto"></div><p class="text-xs mt-2">Cambios sin reingreso automático. El anotador confirma las jugadas especiales y el cierre.</p></section>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
                 <div class="lg:col-span-2 space-y-6">
@@ -709,6 +709,7 @@
         window.modificarCuenta = function (tipo, valor) {
             if(!listo)return;
             if (!obtenerEquipoActivo().lineup.length && tipo!=="outs") return;
+            recordar();
             if (tipo === 'bolas') {
                 estadoJuego.countBolas = Math.max(0, estadoJuego.countBolas + valor);
                 if (estadoJuego.countBolas >= 4) { alert("🚶 Base por bolas."); anotarTurno('BB'); return; }
@@ -716,7 +717,7 @@
                 estadoJuego.countStrikes = Math.max(0, estadoJuego.countStrikes + valor);
                 if (estadoJuego.countStrikes >= 3) { alert("🪓 Ponche (K)."); anotarTurno('K'); return; }
             } else if (tipo === 'outs') {
-                if (valor > 0) { recordar(); agregarOut(); guardarEnCloudPrivado(); return; }
+                if (valor > 0) { agregarOut(); guardarEnCloudPrivado(); return; }
                 else { estadoJuego.outs = Math.max(0, estadoJuego.outs - 1); }
             }
             sincronizarPizarraUI(); guardarEnCloudPrivado();
@@ -726,7 +727,7 @@
             if(!listo)return;
             let activo = obtenerEquipoActivo();
             if (activo.lineup.length === 0) return;
-            let jugador = activo.lineup[estadoJuego[activo.indexKey]]; if(!jugador)return; recordar();
+            let jugador = activo.lineup[estadoJuego[activo.indexKey]]; if(!jugador)return; if(evento==='DP' && (estadoJuego.outs>=2 || !Object.values(estadoJuego.bases).some(Boolean)))return alert('Doble play requiere menos de dos outs y corredor en base.'); recordar();
 
             estadoJuego.countBolas = 0; estadoJuego.countStrikes = 0;
 
@@ -753,7 +754,7 @@
                 case 'E': jugador.ab++; jugador.e++; if (estadoJuego.esParteAlta) estadoJuego.erroresLocal++; else estadoJuego.erroresVisitante++; break;
                 case 'GO': case 'FO': jugador.ab++; agregarOut(); break;
                 case 'SF': jugador.sf=(jugador.sf||0)+1; agregarOut(); break;
-                case 'DP': if(estadoJuego.outs<2){jugador.ab++; agregarOut(); agregarOut();}else{jugador.ab++; agregarOut();} break;
+                case 'DP': jugador.ab++; agregarOut(); agregarOut(); break;
                 case 'K': jugador.ab++; jugador.k++; agregarOut(); break;
             }
 
@@ -861,6 +862,7 @@
             }
             else {document.getElementById("nombre-bateador-actual").textContent="Agrega jugadores"; for(const k of ["ab","h","rbi","k"])document.getElementById("stats-hoy-"+k).textContent="0";}
             dibujarLineupLateral();
+            renderCambios();
             sincronizarPizarraUI();
             actualizarSelectorBateadores();
         }
@@ -900,13 +902,13 @@
                     h.ab += j.ab; h.h1 += j.h1; h.h2 += j.h2; h.h3 += j.h3; h.hr += j.hr; h.bb += j.bb; h.hbp += j.hbp; h.e += j.e; h.k += j.k; h.rbi += j.rbi;
                 });
             };
-            procesarCierreLineup(lineupVisitante, estadoJuego.nombreVisitante);
-            procesarCierreLineup(lineupLocal, estadoJuego.nombreLocal);
+            procesarCierreLineup([...lineupVisitante,...(estadoJuego.retirados?.visitante||[])], estadoJuego.nombreVisitante);
+            procesarCierreLineup([...lineupLocal,...(estadoJuego.retirados?.local||[])], estadoJuego.nombreLocal);
 
             lineupVisitante.forEach(j => { j.ab = 0; j.rbi = 0; j.h1 = 0; j.h2 = 0; j.h3 = 0; j.hr = 0; j.bb = 0; j.hbp = 0; j.e = 0; j.k = 0; j.sf=0; });
             lineupLocal.forEach(j => { j.ab = 0; j.rbi = 0; j.h1 = 0; j.h2 = 0; j.h3 = 0; j.hr = 0; j.bb = 0; j.hbp = 0; j.e = 0; j.k = 0; j.sf=0; });
 
-            estadoJuego.carrerasLocal = 0; estadoJuego.carrerasVisitante = 0; estadoJuego.hitsVisitante = 0; estadoJuego.hitsLocal = 0; estadoJuego.erroresVisitante = 0; estadoJuego.erroresLocal = 0;
+            delete estadoJuego.retirados; delete estadoJuego.pitchers; delete estadoJuego.cambios; delete estadoJuego.modalidad; estadoJuego.carrerasLocal = 0; estadoJuego.carrerasVisitante = 0; estadoJuego.hitsVisitante = 0; estadoJuego.hitsLocal = 0; estadoJuego.erroresVisitante = 0; estadoJuego.erroresLocal = 0;
             estadoJuego.outs = 0; estadoJuego.countBolas = 0; estadoJuego.countStrikes = 0; estadoJuego.inningActual = 1; estadoJuego.esParteAlta = true;
             estadoJuego.indexBateadorVisitante = 0; estadoJuego.indexBateadorLocal = 0; estadoJuego.bases = { 1: false, 2: false, 3: false };
             estadoJuego.boxScore = {
@@ -982,6 +984,17 @@
         function descargar(nombre,contenido,tipo){const a=document.createElement('a');const u=URL.createObjectURL(new Blob([contenido],{type:tipo}));a.href=u;a.download=nombre;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
         window.exportar=()=>{if(listo)descargar('softball-respaldo.json',JSON.stringify(captura(),null,2),'application/json');};
         window.csv=()=>{if(!listo)return;const q=v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';const rows=[['Jugador','Club','AB','H','HR','RBI','AVG','OBP (sin SF histórico)','SLG']];for(const j of Object.values(historialJugadores)){const h=j.h1+j.h2+j.h3+j.hr;rows.push([j.nombre,j.club,j.ab,h,j.hr,j.rbi,j.ab?h/j.ab:0,(j.ab+j.bb+j.hbp)?(h+j.bb+j.hbp)/(j.ab+j.bb+j.hbp):0,j.ab?(j.h1+2*j.h2+3*j.h3+4*j.hr)/j.ab:0]);}descargar('estadisticas.csv','\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv;charset=utf-8');};
+
+        function renderCambios(){
+          document.getElementById('modalidad').value=estadoJuego.modalidad||configuracion.modalidad||'beisbol';
+          const p=estadoJuego.pitchers||{};document.getElementById('pitchers-pro').textContent='Pitcher visitante: '+(p.visitante||'Sin asignar')+' · Pitcher local: '+(p.local||'Sin asignar');
+          document.getElementById('cambios-pro').textContent=(estadoJuego.cambios||[]).map(c=>`${c.entrada} ${c.parte} · ${c.equipo} · ${c.tipo}: ${c.sale} → ${c.entra}`).reverse().join('\n');document.getElementById('cambios-pro').style.whiteSpace='pre-line';
+        }
+        function cambioLog(equipo,tipo,sale,entra){(estadoJuego.cambios??=[]).push({equipo,tipo,sale,entra,entrada:estadoJuego.inningActual,parte:estadoJuego.esParteAlta?'Alta':'Baja'});}
+        window.cambiarReglamento=v=>{if(!listo)return; if(estadoJuego.inningActual!==1||estadoJuego.outs||estadoJuego.carrerasLocal||estadoJuego.carrerasVisitante||[...lineupLocal,...lineupVisitante].some(j=>j.ab||j.bb||j.hbp||j.sf)){renderCambios();return alert('Selecciona el reglamento antes del encuentro.');}recordar();estadoJuego.modalidad=v;configuracion.modalidad=v;configuracion.entradas=v==='beisbol'?9:7;renderCambios();guardarEnCloudPrivado();};
+        window.sustituirBateador=()=>{if(!listo)return;const e=document.getElementById('equipo-cambio').value;const l=e==='local'?lineupLocal:lineupVisitante;if(!l.length)return alert('Agrega jugadores primero.');const n=prompt('Número del puesto a sustituir:\n'+l.map((j,i)=>`${i+1}. ${j.nombre}`).join('\n'));if(n===null)return;const i=Number(n)-1;if(!Number.isInteger(i)||!l[i])return alert('Puesto inválido.');const nombre=prompt('Nombre del bateador sustituto')?.trim().toUpperCase();if(!nombre)return;const retirados=estadoJuego.retirados?.[e]||[];if([...l,...retirados].some(j=>j.nombre.toUpperCase()===nombre))return alert('Jugador activo o retirado. No se permite reingreso en este modo.');if(!confirm('Sustituir a '+l[i].nombre+' por '+nombre+' en el mismo puesto?'))return;recordar();estadoJuego.retirados??={visitante:[],local:[]};estadoJuego.retirados[e].push(l[i]);cambioLog(e,'Bateador',l[i].nombre,nombre);l[i]={id:crypto.randomUUID(),nombre,ab:0,rbi:0,h1:0,h2:0,h3:0,hr:0,bb:0,hbp:0,e:0,k:0,sf:0};sincronizarVistaAnotadorCompleto();guardarEnCloudPrivado();};
+        window.cambiarPitcher=()=>{if(!listo)return;const e=document.getElementById('equipo-cambio').value;const nombre=prompt('Nombre del pitcher entrante')?.trim().toUpperCase();if(!nombre)return;const anterior=estadoJuego.pitchers?.[e]||'Sin asignar';if(anterior===nombre)return;if((estadoJuego.cambios||[]).some(c=>c.equipo===e&&c.tipo==='Pitcher'&&c.sale===nombre))return alert('Pitcher retirado: no se permite reingreso automático.');if(!confirm('Confirmar cambio de pitcher? Verifica elegibilidad y regla de bateadores mínimos según tu liga.'))return;recordar();estadoJuego.pitchers??={};estadoJuego.pitchers[e]=nombre;cambioLog(e,'Pitcher',anterior,nombre);renderCambios();guardarEnCloudPrivado();};
+        window.foulPro=()=>{if(!listo||!obtenerEquipoActivo().lineup.length)return;if(estadoJuego.countStrikes<2)modificarCuenta('strikes',1);};
     </script>
 </body>
 
