@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="es">
 
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Softball Pro Premium V2.3.0</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Softball Pro Premium V2.4.0</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
         .base {
             transition: all 0.2s ease;
             cursor: pointer;
@@ -34,458 +34,352 @@
 @media print{#sidebar,.toolbar-pro,#perfil-pro{display:none!important}#workspace{margin:0;width:100%}}
 </style><style>
 :root{--ink:#13243a;--muted:#64748b;--line:#dce5ed}body{background:#edf2f5!important;color:var(--ink);font-family:Inter,system-ui,sans-serif}#sidebar{background:linear-gradient(165deg,#10273a,#081522 75%);border-right:1px solid #263b4b;padding:22px 13px}#sidebar .brand{font-size:18px;letter-spacing:-.5px;color:#fff}#sidebar small{color:#8cbab8;letter-spacing:1.4px}#sidebar button{margin:3px 0;padding:12px 10px;color:#c8d6e3}#sidebar button.selected{background:var(--accent);color:white;box-shadow:inset 3px 0 #a7f3d0}#app-nav{background:#102337;border-bottom:1px solid #294052}#app-nav h1{letter-spacing:.2px}#workspace{padding:18px 24px}.sport-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.sport-kicker{font-size:10px;font-weight:800;letter-spacing:2px;color:#087f72}.sport-heading h2{font-size:27px;font-weight:850;letter-spacing:-1px;line-height:1.2}.sport-heading p{font-size:12px;color:#64748b;margin-top:4px}.sport-edition{font-size:11px;font-weight:800;letter-spacing:2px;color:#64748b}.toolbar-pro{padding:0!important}.probtn{border-radius:8px;box-shadow:0 2px 4px #142b4015}.probtn:hover{filter:brightness(1.12)}#sync{background:#fff;border:1px solid #dce5ed;border-radius:20px;padding:6px 12px;font-weight:700}#workspace .bg-white.rounded-2xl{border:1px solid var(--line);box-shadow:0 3px 12px #142b4009}#seccion-pestaña-anotar>div>div:first-child>div:first-child{background:linear-gradient(120deg,#102d3d,#14243c);color:white;border:0;box-shadow:0 6px 18px #10233725;padding:16px}#seccion-pestaña-anotar>div>div:first-child>div:first-child .text-slate-400{color:#a9c1d2}#seccion-pestaña-anotar>div>div:first-child>div:first-child table{color:#e6eef6;font-variant-numeric:tabular-nums}#seccion-pestaña-anotar>div>div:first-child>div:first-child thead tr{background:#ffffff12;color:#b6c9d9;border-color:#ffffff20}#seccion-pestaña-anotar>div>div:first-child>div:first-child tbody{color:#fff}#seccion-pestaña-anotar>div>div:first-child>div:first-child td,#seccion-pestaña-anotar>div>div:first-child>div:first-child th{border-color:#ffffff20}#input-name-local,#input-name-visitante{color:#fff!important}#carreras-local,#carreras-visitante{background:#2a5263;color:#fff;font-size:26px}#hits-local,#hits-visitante{background:#164a43;color:#9af5c9}#errores-local,#errores-visitante{background:#522e40;color:#ffb3c2}#seccion-pestaña-anotar>div>div:first-child>div:first-child button{color:#13243a}#seccion-pestaña-anotar>div>div:first-child>div:first-child .bg-slate-100:not(tr){color:#13243a}#seccion-pestaña-anotar>div>div:first-child>div:nth-child(2)>div{border-right:1px solid #dce5ed}#seccion-pestaña-anotar>div>div:first-child>div:nth-child(2)>div:last-child{border:0}#seccion-pestaña-anotar>div>div:first-child>div:nth-child(2) button{min-width:36px}#seccion-pestaña-anotar>div>div:first-child>div:nth-child(4) button{min-height:42px}#seccion-pestaña-anotar>div>div:nth-child(2){border-top:4px solid var(--accent)!important}.sport-field{background:repeating-linear-gradient(135deg,#166c50 0 12px,#207b59 12px 24px);border:2px solid #b8d9c1!important;border-radius:50% 50% 12% 12%;box-shadow:inset 0 0 0 12px #ffffff15;margin-bottom:12px}.sport-field:before{content:'';position:absolute;inset:19%;transform:rotate(45deg);border:2px solid #e8d6a7;background:#c99d60;border-radius:5px}.sport-field .base{z-index:1}.sport-field .base:not(.base-ocupada):not(.home-plate){background:#fff;color:#183b38}#workspace input:focus,#workspace select:focus{outline:2px solid var(--accent);outline-offset:1px}body.oscuro .sport-heading h2{color:#f1f5f9}body.oscuro .sport-heading p{color:#b5c5d8}body.oscuro #sync{background:#25334b;border-color:#41536b}body.oscuro #workspace .bg-white.rounded-2xl{border-color:#41536b} @media(min-width:1000px){#app-nav #btn-nav-anotar,#app-nav #btn-nav-stats{display:none}#app-nav .container>div>div{display:none}#seccion-pestaña-anotar>div>div:first-child{display:grid;grid-template-columns:1fr;gap:10px}#seccion-pestaña-anotar>div>div:first-child>div{margin-top:0!important}#seccion-pestaña-anotar>div>div:first-child>div:nth-child(4){order:3}#seccion-pestaña-anotar>div>div:first-child>div:nth-child(3){order:4}#seccion-pestaña-anotar>div>div:nth-child(2){position:sticky;top:85px}}@media(max-width:999px){#workspace{padding:12px}.sport-heading h2{font-size:22px}.sport-edition{display:none}}@media print{.sport-heading{display:none}#seccion-pestaña-anotar>div>div:first-child>div:first-child{background:white!important;color:black!important}#input-name-local,#input-name-visitante{color:black!important}}
+</style><style>
+#workspace{padding:14px 22px} .sport-heading{margin:0!important}.sport-heading h2{font-size:24px}.sport-heading p{display:none}.toolbar-pro{margin:8px 0!important}.sport-kicker{letter-spacing:1.5px} #seccion-pestaña-anotar{margin-top:10px!important}
+#seccion-pestaña-anotar>#game-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(230px,.85fr);gap:12px;align-items:start}#game-grid>div,#game-grid>section{margin:0!important;min-width:0;position:static!important;grid-column:auto;border-top:0!important;box-sizing:border-box}#game-grid>#game-actions{grid-column:1/3;grid-row:1;display:block;padding:14px;background:#102b3b;color:white;border:0!important}#game-actions>span{color:#b7e5dd!important;margin-bottom:10px;font-size:11px}#game-actions>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#game-actions button{min-height:42px;font-size:12px;border-radius:8px;padding:8px 5px;line-height:1.2}#game-actions [data-play]{background:#31516a;color:#fff}#game-actions [data-play^="H"]{background:#087b59}#game-actions [data-play="HBP"],#game-actions [data-play="BB"]{background:#946013}#game-actions [data-play="E"],#game-actions [data-play="K"]{background:#a33e50}#game-actions [data-play="foul"]{background:#48627b}#game-actions .col-span-2{grid-column:span 3;min-width:0}#game-grid>#game-count{grid-column:3;grid-row:1;padding:12px;gap:5px;align-self:stretch;align-content:center}#game-count button{min-width:28px;padding:4px 7px}#game-grid>#game-batter{grid-column:1;grid-row:2;align-self:stretch}#game-grid>#game-field{grid-column:2;grid-row:2;min-height:205px;align-self:stretch}#game-grid>#game-lineup{grid-column:3;grid-row:2/4;border-top:3px solid var(--accent)!important}#game-grid>#game-score{grid-column:1/3;grid-row:3;display:block;background:linear-gradient(120deg,#102d3d,#14243c);color:white;border:0!important;padding:14px;overflow:auto}#game-score table{color:#e6eef6}#game-score thead tr{background:#ffffff12;color:#b6c9d9}#game-score tbody,#game-score td[id^="v-i"],#game-score td[id^="l-i"]{color:#e6eef6!important}#game-score .text-slate-400{color:#b6c9d9}#game-score button{color:#13243a}#game-score .bg-slate-100:not(tr){color:#13243a}#game-score td,#game-score th{border-color:#ffffff20}#game-grid>#reglas-pro{grid-column:1/-1;grid-row:4;padding:14px}#reglas-pro h3{font-size:15px}#reglas-pro .probtn{background:#31516a}#game-batter h4{font-size:21px}#game-batter .mt-4{margin-top:8px}#game-lineup #lista-lineup-lateral{max-height:290px}#game-lineup input{min-width:0}#game-grid button:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}body.oscuro #game-grid>#game-count{background:#25334b;color:#e2e8f0}body.oscuro #game-batter h4{color:#e2e8f0}
+@media(max-width:1100px){#seccion-pestaña-anotar>#game-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#game-grid>#game-actions{grid-column:1/-1;grid-row:1}#game-grid>#game-count{grid-column:1/-1;grid-row:2}#game-grid>#game-batter{grid-column:1;grid-row:3}#game-grid>#game-field{grid-column:2;grid-row:3}#game-grid>#game-score{grid-column:1/-1;grid-row:4}#game-grid>#game-lineup{grid-column:1/-1;grid-row:5}#game-grid>#reglas-pro{grid-row:6}}
+@media(max-width:520px){#workspace{padding:10px}#game-actions>div{grid-template-columns:repeat(2,minmax(0,1fr))}#game-actions .col-span-2{grid-column:1/-1}#game-grid>#game-batter,#game-grid>#game-field{grid-column:1/-1;grid-row:auto}#game-grid>#game-score,#game-grid>#game-lineup,#game-grid>#reglas-pro{grid-row:auto}#game-grid>#game-count{grid-row:auto}#game-grid>#game-actions{grid-row:auto}#game-count button{min-width:34px}#game-score table{min-width:540px}}
+@media print{#game-grid>#game-score{background:white!important;color:black!important}#game-score td,#game-score tbody,#game-score input{color:black!important}#game-grid>#game-actions{display:none!important}}
 </style></head>
-
 <body class="bg-slate-50 font-sans text-slate-800">
-
-    <div id="seccion-auth" class="fixed inset-0 bg-slate-900 z-[110] flex flex-col items-center justify-center p-6">
-        <div class="bg-white max-w-md w-full rounded-2xl p-8 shadow-2xl border space-y-6">
-            <div class="text-center">
-                <span class="text-5xl">🏟️</span>
-                <h2 class="text-2xl font-black text-slate-900 mt-2">SOFTBALL</h2>
-                <p class="text-xs text-slate-400 mt-1">Registra tus ligas y estadísticas de forma segura y privada</p><p class="text-xs text-blue-600">Versión 2.3.0</p>
-            </div>
-
-            <div class="space-y-4">
-                <div>
-                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Correo Electrónico</label>
-                    <input type="email" id="auth-email" placeholder="ejemplo@correo.com"
-                        class="w-full border p-3 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium">
-                </div>
-                <div>
-                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Contraseña</label>
-                    <input type="password" id="auth-password" placeholder="••••••••"
-                        class="w-full border p-3 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium">
-                </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 pt-2">
-                <button id="btn-login"
-                    class="bg-blue-600 hover:bg-blue-700 text-white font-black py-3 rounded-xl text-xs uppercase tracking-wider shadow-sm">
+<div class="fixed inset-0 bg-slate-900 z-[110] flex flex-col items-center justify-center p-6" id="seccion-auth">
+<div class="bg-white max-w-md w-full rounded-2xl p-8 shadow-2xl border space-y-6">
+<div class="text-center">
+<span class="text-5xl">🏟️</span>
+<h2 class="text-2xl font-black text-slate-900 mt-2">SOFTBALL</h2>
+<p class="text-xs text-slate-400 mt-1">Registra tus ligas y estadísticas de forma segura y privada</p><p class="text-xs text-blue-600">Versión 2.4.0</p>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Correo Electrónico</label>
+<input class="w-full border p-3 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium" id="auth-email" placeholder="ejemplo@correo.com" type="email"/>
+</div>
+<div>
+<label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Contraseña</label>
+<input class="w-full border p-3 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium" id="auth-password" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3 pt-2">
+<button class="bg-blue-600 hover:bg-blue-700 text-white font-black py-3 rounded-xl text-xs uppercase tracking-wider shadow-sm" id="btn-login">
                     Ingresar
                 </button>
-                <button id="btn-register"
-                    class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-black py-3 rounded-xl text-xs uppercase tracking-wider">
+<button class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-black py-3 rounded-xl text-xs uppercase tracking-wider" id="btn-register">
                     Registrarse
                 </button>
-            </div>
-            <div class="flex justify-between text-sm text-blue-700"><button id="reset-pass">Olvidé mi contraseña</button><button id="show-pass">Mostrar contraseña</button></div><button id="retry-session" class="text-xs text-slate-600" type="button">Cerrar sesión y reintentar</button><p id="auth-error" class="text-center text-xs font-bold text-rose-600 hidden"></p>
-        </div>
-    </div>
-
-    <div id="bloqueo-licencia"
-        class="fixed inset-0 bg-slate-900 z-[100] flex flex-col items-center justify-center p-6 text-center hidden">
-        <div class="bg-white max-w-md w-full rounded-2xl p-8 shadow-2xl border border-slate-100 space-y-6">
-            <div class="text-6xl text-center">⏳</div>
-            <h2 class="text-2xl font-black text-slate-900 tracking-tight">Período de Prueba Terminado</h2>
-            <p class="text-sm text-slate-500 leading-relaxed">
+</div>
+<div class="flex justify-between text-sm text-blue-700"><button id="reset-pass">Olvidé mi contraseña</button><button id="show-pass">Mostrar contraseña</button></div><button class="text-xs text-slate-600" id="retry-session" type="button">Cerrar sesión y reintentar</button><p class="text-center text-xs font-bold text-rose-600 hidden" id="auth-error"></p>
+</div>
+</div>
+<div class="fixed inset-0 bg-slate-900 z-[100] flex flex-col items-center justify-center p-6 text-center hidden" id="bloqueo-licencia">
+<div class="bg-white max-w-md w-full rounded-2xl p-8 shadow-2xl border border-slate-100 space-y-6">
+<div class="text-6xl text-center">⏳</div>
+<h2 class="text-2xl font-black text-slate-900 tracking-tight">Período de Prueba Terminado</h2>
+<p class="text-sm text-slate-500 leading-relaxed">
                 Tus 15 días de evaluación gratuita de <strong>Scorekeeper Pro</strong> han expirado. Para continuar
                 registrando partidos, estadísticas acumuladas y standings en vivo, por favor activa tu licencia
                 comercial.
             </p>
-            <div class="p-4 bg-blue-50 rounded-xl border border-blue-100 text-left space-y-2">
-                <span class="text-[10px] font-bold text-blue-700 uppercase tracking-wider block">Beneficios
+<div class="p-4 bg-blue-50 rounded-xl border border-blue-100 text-left space-y-2">
+<span class="text-[10px] font-bold text-blue-700 uppercase tracking-wider block">Beneficios
                     Premium:</span>
-                <ul class="text-xs font-bold text-slate-700 space-y-1">
-                    <li>• Soporte y reportes limpios en un clic.</li>
-                    <li>• Sincronización en la nube para fanáticos.</li>
-                    <li>• Personalización con el logo de tu liga.</li>
-                </ul>
-            </div>
-            <a href="https://wa.me/tu_numero" target="_blank"
-                class="block w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-3 rounded-xl text-xs uppercase tracking-wider shadow-md transition-all">
+<ul class="text-xs font-bold text-slate-700 space-y-1">
+<li>• Soporte y reportes limpios en un clic.</li>
+<li>• Sincronización en la nube para fanáticos.</li>
+<li>• Personalización con el logo de tu liga.</li>
+</ul>
+</div>
+<a class="block w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-3 rounded-xl text-xs uppercase tracking-wider shadow-md transition-all" href="https://wa.me/tu_numero" target="_blank">
                 📲 Contactar Administrador / Comprar Licencia
             </a>
-        </div>
-    </div>
-
-    <nav id="app-nav" class="bg-blue-900 text-white shadow-md sticky top-0 z-50">
-        <div class="container mx-auto flex flex-col sm:flex-row justify-between items-center p-4 gap-4">
-            <h1 class="text-xl font-bold tracking-wider">⚾ Softball Pro</h1>
-
-            <div class="flex items-center gap-4">
-                <div class="flex bg-blue-950 p-1 rounded-xl border border-blue-800">
-                    <button id="btn-nav-anotar" onclick="vistaPro('anotar')"
-                        class="px-4 py-2 text-xs font-bold rounded-lg transition-all bg-blue-600 text-white shadow-sm">
+</div>
+</div>
+<nav class="bg-blue-900 text-white shadow-md sticky top-0 z-50" id="app-nav">
+<div class="container mx-auto flex flex-col sm:flex-row justify-between items-center p-4 gap-4">
+<h1 class="text-xl font-bold tracking-wider">⚾ Softball Pro</h1>
+<div class="flex items-center gap-4">
+<div class="flex bg-blue-950 p-1 rounded-xl border border-blue-800">
+<button class="px-4 py-2 text-xs font-bold rounded-lg transition-all bg-blue-600 text-white shadow-sm" id="btn-nav-anotar" onclick="vistaPro('anotar')">
                         🏟️ Anotar Encuentro
                     </button>
-                    <button id="btn-nav-stats" onclick="vistaPro('stats')"
-                        class="px-4 py-2 text-xs font-bold rounded-lg transition-all text-slate-400 hover:text-white">
+<button class="px-4 py-2 text-xs font-bold rounded-lg transition-all text-slate-400 hover:text-white" id="btn-nav-stats" onclick="vistaPro('stats')">
                         📊 Historial y Estadísticas
                     </button>
-                </div>
-                <button id="btn-logout"
-                    class="bg-rose-600 hover:bg-rose-700 font-bold text-[10px] uppercase tracking-wider px-3 py-2 rounded-xl text-white">Salir</button>
-            </div>
-        </div>
-    </nav>
-
-    <aside id="sidebar"><div class="brand">⚾ SOFTBALL PRO <small>SPORT EDITION · V2.3</small></div><div class="side-label">COMPETICIÓN</div><button data-view="anotar" class="selected" onclick="vistaPro('anotar')">▣ &nbsp; Anotar encuentro</button><button data-view="stats" onclick="vistaPro('stats')">▥ &nbsp; Historial y estadísticas</button><button data-view="gestion" onclick="vistaPro('gestion')">♜ &nbsp; Equipos y calendario</button><div class="side-label">ADMINISTRACIÓN</div><button data-view="perfil" onclick="vistaPro('perfil')">⚙ &nbsp; Personalizar equipo</button><button onclick="exportar()">↓ &nbsp; Respaldo JSON</button><button onclick="csv()">↓ &nbsp; Excel / CSV</button><button onclick="window.print()">▤ &nbsp; Imprimir / PDF</button><button onclick="document.body.classList.toggle('oscuro')">◐ &nbsp; Modo oscuro</button></aside>
-    <div id="workspace" class="container mx-auto p-4 max-w-7xl space-y-6">
-    <section id="perfil-pro" class="hidden bg-white rounded-2xl border p-5 space-y-4"><h2 class="text-xl font-black">Personaliza tu aplicación</h2><p class="text-sm text-slate-500">Tu identidad se guarda en tu cuenta, sin afectar a otros usuarios.</p><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><label>Nombre de tu equipo<input id="pro-equipo" maxlength="80" class="block w-full border rounded-lg p-3" placeholder="Ej. Los Amigos"></label><label>Nombre de la liga<input id="pro-liga" maxlength="80" class="block w-full border rounded-lg p-3" placeholder="Ej. Liga de Softball"></label><label>Color principal<input id="pro-color" type="color" class="block h-12 w-full border rounded-lg"></label></div><button class="probtn" onclick="guardarPerfilPro()">Guardar personalización</button><button class="probtn" onclick="vistaPro('anotar')">Volver al encuentro</button><p id="perfil-msg" role="status" class="text-sm"></p></section>
-        <div class="sport-heading"><div><span class="sport-kicker">CENTRO DE COMPETICIÓN</span><h2 id="sport-title">Anotar encuentro</h2><p>Control de juego y estadísticas en tiempo real</p></div><span class="sport-edition">SPORT / 02</span></div><div class="toolbar-pro"><button class="probtn" onclick="deshacer()">↶ Deshacer jugada</button><button class="probtn" onclick="vistaPro('perfil')">⚙ Personalizar</button><button class="probtn" onclick="vistaPro('anotar')">Anotar</button><span id="sync" role="status">Conectando…</span></div>
-        <section id="extra" class="hidden bg-white rounded-xl border p-4 space-y-3"><h2 class="font-black text-xl">Gestión deportiva</h2><div class="flex flex-wrap gap-2"><input id="liga" class="border p-2" placeholder="Liga"><input id="entradas" type="number" min="1" max="30" class="border p-2 w-24"><button class="probtn" onclick="ajustes()">Guardar ajustes</button></div><div class="flex gap-2"><input id="equipoNuevo" class="border p-2" placeholder="Nuevo equipo"><button class="probtn" onclick="altaEquipo()">Agregar equipo</button><button class="probtn" onclick="generarCalendario()">Generar todos contra todos</button></div><div id="equiposLista"></div><div id="calendarioLista"></div><h3 class="font-bold">Encuentros archivados</h3><div id="archivoLista"></div></section>
-
-        <div id="seccion-pestaña-anotar" class="space-y-6"><section class="bg-white rounded-2xl p-4 border mb-4" id="reglas-pro"><h3 class="font-bold text-lg">Reglamento y sustituciones</h3><div class="flex flex-wrap gap-2 items-center mt-2"><select id="modalidad" onchange="cambiarReglamento(this.value)" class="border rounded p-2"><option value="beisbol">Béisbol · 9 entradas</option><option value="softball">Softball · 7 entradas</option></select><select id="equipo-cambio" class="border rounded p-2"><option value="visitante">Visitante</option><option value="local">Local</option></select><button class="probtn" onclick="sustituirBateador()">Sustituir bateador</button><button class="probtn" onclick="cambiarPitcher()">Cambiar pitcher</button><button class="probtn" onclick="foulPro()">Foul</button></div><div id="pitchers-pro" class="text-sm mt-3"></div><div id="cambios-pro" class="text-xs mt-2 max-h-32 overflow-auto"></div><p class="text-xs mt-2">Cambios sin reingreso automático. El anotador confirma las jugadas especiales y el cierre.</p></section>
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-                <div class="lg:col-span-2 space-y-6">
-
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 overflow-x-auto">
-                        <div class="flex justify-between items-center mb-3">
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">📋
-                                MARCADOR DEL ENCUENTRO</span>
-                            <span id="label-dias-restantes"
-                                class="text-[10px] font-black text-amber-600 bg-amber-50 px-2 py-0.5 rounded-md"></span>
-                        </div>
-
-                        <table class="min-w-full table-fixed border-collapse text-center text-sm font-bold">
-                            <thead>
-                                <tr class="bg-slate-100 text-slate-500 text-xs border-b border-slate-200">
-                                    <th class="w-1/4 py-2 px-3 text-left uppercase tracking-wider">Equipos</th>
-                                    <th class="w-16">1</th>
-                                    <th class="w-16">2</th>
-                                    <th class="w-16">3</th>
-                                    <th class="w-16">4</th>
-                                    <th class="w-16">5</th>
-                                    <th class="w-16">6</th>
-                                    <th class="w-16">7</th>
-                                    <th class="w-16">8</th>
-                                    <th class="w-16">9</th>
-                                    <th class="w-16 bg-blue-50 text-blue-900 font-black border-l">C</th>
-                                    <th class="w-16 bg-emerald-50 text-emerald-900 font-black">H</th>
-                                    <th class="w-16 bg-rose-50 text-rose-900 font-black">E</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-100 text-slate-800">
-                                <tr class="h-12">
-                                    <td class="text-left py-2 px-3">
-                                        <input type="text" id="input-name-visitante"
-                                            onchange="actualizarNombresEquipos()" value="VISITANTE"
-                                            class="w-full font-black text-slate-700 bg-transparent focus:text-blue-600 focus:outline-none uppercase tracking-wider cursor-pointer">
-                                    </td>
-                                    <td id="v-i1" class="font-normal text-slate-400">-</td>
-                                    <td id="v-i2" class="font-normal text-slate-400">-</td>
-                                    <td id="v-i3" class="font-normal text-slate-400">-</td>
-                                    <td id="v-i4" class="font-normal text-slate-400">-</td>
-                                    <td id="v-i5" class="font-normal text-slate-400">-</td>
-                                    <td id="v-i6" class="font-normal text-slate-400">-</td>
-                                    <td id="v-i7" class="font-normal text-slate-400">-</td>
-                                    <td id="v-i8" class="font-normal text-slate-400">-</td>
-                                    <td id="v-i9" class="font-normal text-slate-400">-</td>
-                                    <td id="carreras-visitante"
-                                        class="text-xl font-black text-blue-900 bg-blue-50/50 border-l">0</td>
-                                    <td id="hits-visitante" class="text-lg font-bold text-emerald-700 bg-emerald-50/50">
-                                        0</td>
-                                    <td id="errores-visitante" class="text-lg font-bold text-rose-600 bg-rose-50/50">0
-                                    </td>
-                                </tr>
-                                <tr class="h-12">
-                                    <td class="text-left py-2 px-3">
-                                        <input type="text" id="input-name-local" onchange="actualizarNombresEquipos()"
-                                            value="LOCAL"
-                                            class="w-full font-black text-slate-700 bg-transparent focus:text-blue-600 focus:outline-none uppercase tracking-wider cursor-pointer">
-                                    </td>
-                                    <td id="l-i1" class="font-normal text-slate-400">-</td>
-                                    <td id="l-i2" class="font-normal text-slate-400">-</td>
-                                    <td id="l-i3" class="font-normal text-slate-400">-</td>
-                                    <td id="l-i4" class="font-normal text-slate-400">-</td>
-                                    <td id="l-i5" class="font-normal text-slate-400">-</td>
-                                    <td id="l-i6" class="font-normal text-slate-400">-</td>
-                                    <td id="l-i7" class="font-normal text-slate-400">-</td>
-                                    <td id="l-i8" class="font-normal text-slate-400">-</td>
-                                    <td id="l-i9" class="font-normal text-slate-400">-</td>
-                                    <td id="carreras-local"
-                                        class="text-xl font-black text-blue-900 bg-blue-50/50 border-l">0</td>
-                                    <td id="hits-local" class="text-lg font-bold text-emerald-700 bg-emerald-50/50">0
-                                    </td>
-                                    <td id="errores-local" class="text-lg font-bold text-rose-600 bg-rose-50/50">0</td>
-                                </tr>
-                            </tbody>
-                        </table>
-
-                        <div
-                            class="flex flex-wrap justify-between items-center mt-4 pt-4 border-t border-slate-100 gap-4">
-                            <div class="text-xs bg-slate-100 px-3 py-1.5 rounded-lg text-slate-600">
-                                Estado: <span id="label-inning" class="font-black text-slate-900">1 ▲ (Alta)</span>
-                            </div>
-                            <div class="flex gap-4 text-xs">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="text-slate-400 font-bold uppercase">VIS:</span>
-                                    <button onclick="modificarCarreraManual('visitante', -1)"
-                                        class="bg-slate-100 px-2 py-0.5 rounded font-bold hover:bg-slate-200">-</button>
-                                    <button onclick="modificarCarreraManual('visitante', 1)"
-                                        class="bg-slate-100 px-2 py-0.5 rounded font-bold hover:bg-slate-200">+</button>
-                                </div>
-                                <div class="flex items-center gap-1.5">
-                                    <span class="text-slate-400 font-bold uppercase">LOC:</span>
-                                    <button onclick="modificarCarreraManual('local', -1)"
-                                        class="bg-slate-100 px-2 py-0.5 rounded font-bold hover:bg-slate-200">-</button>
-                                    <button onclick="modificarCarreraManual('local', 1)"
-                                        class="bg-slate-100 px-2 py-0.5 rounded font-bold hover:bg-slate-200">+</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div
-                        class="grid grid-cols-3 bg-white p-4 rounded-2xl shadow-sm border border-slate-100 text-center items-center gap-4">
-                        <div>
-                            <span
-                                class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1">BOLAS</span>
-                            <span id="count-bolas" class="text-3xl font-black text-emerald-600">0</span>
-                            <div class="flex justify-center gap-1 mt-2">
-                                <button onclick="modificarCuenta('bolas', -1)"
-                                    class="bg-slate-50 border px-2.5 py-0.5 rounded shadow-sm text-slate-600 hover:bg-slate-100">-</button>
-                                <button onclick="modificarCuenta('bolas', 1)"
-                                    class="bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded shadow-sm text-emerald-700 hover:bg-emerald-100">+</button>
-                            </div>
-                        </div>
-                        <div>
-                            <span
-                                class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1">STRIKES</span>
-                            <span id="count-strikes" class="text-3xl font-black text-rose-600">0</span>
-                            <div class="flex justify-center gap-1 mt-2">
-                                <button onclick="modificarCuenta('strikes', -1)"
-                                    class="bg-slate-50 border px-2.5 py-0.5 rounded shadow-sm text-slate-600 hover:bg-slate-100">-</button>
-                                <button onclick="modificarCuenta('strikes', 1)"
-                                    class="bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded shadow-sm text-rose-700 hover:bg-rose-100">+</button>
-                            </div>
-                        </div>
-                        <div>
-                            <span
-                                class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1">OUTS</span>
-                            <span id="count-outs" class="text-3xl font-black text-blue-600">0</span>
-                            <div class="flex justify-center gap-1 mt-2">
-                                <button onclick="modificarCuenta('outs', -1)"
-                                    class="bg-slate-50 border px-2.5 py-0.5 rounded shadow-sm text-slate-600 hover:bg-slate-100">-</button>
-                                <button onclick="modificarCuenta('outs', 1)"
-                                    class="bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded shadow-sm text-blue-700 hover:bg-blue-100">+</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div
-                            class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 flex flex-col justify-between">
-                            <div>
-                                <span class="text-[10px] text-blue-600 font-bold tracking-widest uppercase">BATEADOR
-                                    ACTIVO:</span>
-                                <h4 class="text-2xl font-black text-slate-800 mt-1" id="nombre-bateador-actual">
-                                    Cargando...</h4>
-
-                                <div class="mt-4 p-3 bg-slate-50 rounded-xl border border-slate-100 text-xs">
-                                    <span
-                                        class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Registro
-                                        del Juego de Hoy:</span>
-                                    <div class="grid grid-cols-4 gap-2 text-center font-bold text-slate-700">
-                                        <div class="bg-white p-1.5 rounded border"><span
-                                                class="block text-[9px] text-slate-400">AB</span><span
-                                                id="stats-hoy-ab">0</span></div>
-                                        <div class="bg-white p-1.5 rounded border"><span
-                                                class="block text-[9px] text-slate-400">H</span><span
-                                                id="stats-hoy-h">0</span></div>
-                                        <div class="bg-white p-1.5 rounded border"><span
-                                                class="block text-[9px] text-slate-400">RBI</span><span
-                                                id="stats-hoy-rbi">0</span></div>
-                                        <div class="bg-white p-1.5 rounded border text-rose-600"><span
-                                                class="block text-[9px] text-slate-400">K</span><span
-                                                id="stats-hoy-k">0</span></div>
-                                    </div>
-                                </div>
-
-                                <div class="mt-3">
-                                    <label class="block text-[9px] text-slate-400 font-bold uppercase mb-1">Cambiar
-                                        Bateador de Emergencia:</label>
-                                    <select id="select-forzar-bateador" onchange="forzarCambioBateadorActivo()"
-                                        class="w-full border p-1.5 rounded-lg text-xs bg-slate-50 font-bold text-slate-700 focus:outline-none"></select>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div
-                            class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 flex flex-col items-center justify-center relative">
-                            <span
-                                class="text-[10px] font-bold text-slate-400 uppercase tracking-widest absolute top-3">DIAMANTE · CORREDORES</span>
-                            <div class="w-28 h-28 border border-dashed border-slate-200 relative mt-6 sport-field">
-                                <div id="base-2" onclick="conmutarBaseManual(2)"
-                                    class="base w-7 h-7 bg-slate-100 border border-slate-300 absolute -top-3.5 left-1/2 -translate-x-1/2 rounded flex items-center justify-center text-[10px] font-black text-slate-500">
-                                    2B</div>
-                                <div id="base-3" onclick="conmutarBaseManual(3)"
-                                    class="base w-7 h-7 bg-slate-100 border border-slate-300 absolute top-1/2 -translate-y-1/2 -left-3.5 rounded flex items-center justify-center text-[10px] font-black text-slate-500">
-                                    3B</div>
-                                <div id="base-1" onclick="conmutarBaseManual(1)"
-                                    class="base w-7 h-7 bg-slate-100 border border-slate-300 absolute top-1/2 -translate-y-1/2 -right-3.5 rounded flex items-center justify-center text-[10px] font-black text-slate-500">
-                                    1B</div>
-                                <div id="base-hp" onclick="anotarCarreraPorHomePlate()"
-                                    class="base home-plate w-8 h-8 bg-blue-900 absolute -bottom-4 left-1/2 -translate-x-1/2 flex items-end justify-center pb-0.5 text-[9px] font-black text-white">
-                                    HP</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5">
-                        <span
-                            class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-4">REGISTRAR
-                            ACCIÓN DEL TURNO</span>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                            <button onclick="anotarTurno('H1')"
-                                class="bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl text-sm shadow-sm">H1</button>
-                            <button onclick="anotarTurno('H2')"
-                                class="bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl text-sm shadow-sm">H2</button>
-                            <button onclick="anotarTurno('H3')"
-                                class="bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl text-sm shadow-sm">H3</button>
-                            <button onclick="anotarTurno('HR')"
-                                class="bg-emerald-700 hover:bg-emerald-800 text-white font-black py-3 rounded-xl text-sm shadow-sm">🚀
-                                HR</button>
-                            <button onclick="anotarTurno('BB')"
-                                class="bg-amber-500 hover:bg-amber-600 text-white font-black py-3 rounded-xl text-sm shadow-sm">BB</button>
-                            <button onclick="anotarTurno('HBP')"
-                                class="bg-amber-600 hover:bg-amber-700 text-white font-black py-3 rounded-xl text-sm shadow-sm">HBP</button>
-                            <button onclick="anotarTurno('E')"
-                                class="bg-orange-500 hover:bg-orange-600 text-white font-black py-3 rounded-xl text-sm shadow-sm">E</button>
-                            <button onclick="anotarTurno('K')"
-                                class="bg-purple-600 hover:bg-purple-700 text-white font-black py-3 rounded-xl text-sm shadow-sm">🪓
-                                K</button>
-
-                            <button class="probtn" onclick="anotarTurno('GO')">Rolata</button><button class="probtn" onclick="anotarTurno('FO')">Fly out</button><button class="probtn" onclick="anotarTurno('SF')">Sacrificio</button><button class="probtn" onclick="anotarTurno('DP')">Doble play</button><div class="col-span-2 flex gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
-                                <input type="text" id="input-jugada-manual"
-                                    onkeydown="if(event.key === 'Enter') registrarJugadaManual()"
-                                    placeholder="Escribe jugada..."
-                                    class="w-full px-3 text-xs font-bold rounded-lg bg-white border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 uppercase tracking-wider">
-                                <button onclick="registrarJugadaManual()"
-                                    class="bg-blue-600 hover:bg-blue-700 text-white font-black px-4 rounded-lg text-xs shadow-sm whitespace-nowrap">
+</div>
+<button class="bg-rose-600 hover:bg-rose-700 font-bold text-[10px] uppercase tracking-wider px-3 py-2 rounded-xl text-white" id="btn-logout">Salir</button>
+</div>
+</div>
+</nav>
+<aside id="sidebar"><div class="brand">⚾ SOFTBALL PRO <small>GAME CENTER · V2.4</small></div><div class="side-label">COMPETICIÓN</div><button class="selected" data-view="anotar" onclick="vistaPro('anotar')">▣   Anotar encuentro</button><button data-view="stats" onclick="vistaPro('stats')">▥   Historial y estadísticas</button><button data-view="gestion" onclick="vistaPro('gestion')">♜   Equipos y calendario</button><div class="side-label">ADMINISTRACIÓN</div><button data-view="perfil" onclick="vistaPro('perfil')">⚙   Personalizar equipo</button><button onclick="exportar()">↓   Respaldo JSON</button><button onclick="csv()">↓   Excel / CSV</button><button onclick="window.print()">▤   Imprimir / PDF</button><button onclick="document.body.classList.toggle('oscuro')">◐   Modo oscuro</button></aside>
+<div class="container mx-auto p-4 max-w-7xl space-y-6" id="workspace">
+<section class="hidden bg-white rounded-2xl border p-5 space-y-4" id="perfil-pro"><h2 class="text-xl font-black">Personaliza tu aplicación</h2><p class="text-sm text-slate-500">Tu identidad se guarda en tu cuenta, sin afectar a otros usuarios.</p><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><label>Nombre de tu equipo<input class="block w-full border rounded-lg p-3" id="pro-equipo" maxlength="80" placeholder="Ej. Los Amigos"/></label><label>Nombre de la liga<input class="block w-full border rounded-lg p-3" id="pro-liga" maxlength="80" placeholder="Ej. Liga de Softball"/></label><label>Color principal<input class="block h-12 w-full border rounded-lg" id="pro-color" type="color"/></label></div><button class="probtn" onclick="guardarPerfilPro()">Guardar personalización</button><button class="probtn" onclick="vistaPro('anotar')">Volver al encuentro</button><p class="text-sm" id="perfil-msg" role="status"></p></section>
+<div class="sport-heading"><div><span class="sport-kicker">CENTRO DE COMPETICIÓN</span><h2 id="sport-title">Anotar encuentro</h2><p>Control de juego y estadísticas en tiempo real</p></div><span class="sport-edition">GAME CENTER / 04</span></div><div class="toolbar-pro"><button class="probtn" onclick="deshacer()">↶ Deshacer jugada</button><span id="sync" role="status">Conectando…</span></div>
+<section class="hidden bg-white rounded-xl border p-4 space-y-3" id="extra"><h2 class="font-black text-xl">Gestión deportiva</h2><div class="flex flex-wrap gap-2"><input class="border p-2" id="liga" placeholder="Liga"/><input class="border p-2 w-24" id="entradas" max="30" min="1" type="number"/><button class="probtn" onclick="ajustes()">Guardar ajustes</button></div><div class="flex gap-2"><input class="border p-2" id="equipoNuevo" placeholder="Nuevo equipo"/><button class="probtn" onclick="altaEquipo()">Agregar equipo</button><button class="probtn" onclick="generarCalendario()">Generar todos contra todos</button></div><div id="equiposLista"></div><div id="calendarioLista"></div><h3 class="font-bold">Encuentros archivados</h3><div id="archivoLista"></div></section>
+<div class="space-y-6" id="seccion-pestaña-anotar">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6" id="game-grid"><div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5" id="game-actions">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-4">01 / REGISTRAR JUGADA</span>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+<button class="bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl text-sm shadow-sm" data-play="H1" onclick="anotarTurno('H1')">1B · Sencillo</button>
+<button class="bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl text-sm shadow-sm" data-play="H2" onclick="anotarTurno('H2')">2B · Doble</button>
+<button class="bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl text-sm shadow-sm" data-play="H3" onclick="anotarTurno('H3')">3B · Triple</button>
+<button class="bg-emerald-700 hover:bg-emerald-800 text-white font-black py-3 rounded-xl text-sm shadow-sm" data-play="HR" onclick="anotarTurno('HR')">HR · Jonrón</button>
+<button class="bg-amber-500 hover:bg-amber-600 text-white font-black py-3 rounded-xl text-sm shadow-sm" data-play="BB" onclick="anotarTurno('BB')">BB · Base por bolas</button>
+<button class="bg-amber-600 hover:bg-amber-700 text-white font-black py-3 rounded-xl text-sm shadow-sm" data-play="HBP" onclick="anotarTurno('HBP')">HBP · Golpeado</button><button class="probtn" data-play="foul" onclick="foulPro()">Foul</button>
+<button class="bg-orange-500 hover:bg-orange-600 text-white font-black py-3 rounded-xl text-sm shadow-sm" data-play="E" onclick="anotarTurno('E')">E · Error</button>
+<button class="bg-purple-600 hover:bg-purple-700 text-white font-black py-3 rounded-xl text-sm shadow-sm" data-play="K" onclick="anotarTurno('K')">K · Ponche</button>
+<button class="probtn" data-play="GO" onclick="anotarTurno('GO')">Rolata</button><button class="probtn" data-play="FO" onclick="anotarTurno('FO')">Fly out</button><button class="probtn" data-play="SF" onclick="anotarTurno('SF')">Sacrificio</button><button class="probtn" data-play="DP" onclick="anotarTurno('DP')">Doble play</button><div class="col-span-2 flex gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+<input class="w-full px-3 text-xs font-bold rounded-lg bg-white border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 uppercase tracking-wider" id="input-jugada-manual" onkeydown="if(event.key === 'Enter') registrarJugadaManual()" placeholder="Escribe jugada..." type="text"/>
+<button class="bg-blue-600 hover:bg-blue-700 text-white font-black px-4 rounded-lg text-xs shadow-sm whitespace-nowrap" onclick="registrarJugadaManual()">
                                     💾 OK
                                 </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 space-y-4 h-fit">
-                    <div class="border-b pb-2 flex justify-between items-center">
-                        <div>
-                            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">📋 Alineación en Vivo
+</div>
+</div>
+</div><div class="grid grid-cols-3 bg-white p-4 rounded-2xl shadow-sm border border-slate-100 text-center items-center gap-4" id="game-count">
+<div>
+<span class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1">BOLAS</span>
+<span class="text-3xl font-black text-emerald-600" id="count-bolas">0</span>
+<div class="flex justify-center gap-1 mt-2">
+<button class="bg-slate-50 border px-2.5 py-0.5 rounded shadow-sm text-slate-600 hover:bg-slate-100" onclick="modificarCuenta('bolas', -1)">-</button>
+<button class="bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded shadow-sm text-emerald-700 hover:bg-emerald-100" onclick="modificarCuenta('bolas', 1)">+</button>
+</div>
+</div>
+<div>
+<span class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1">STRIKES</span>
+<span class="text-3xl font-black text-rose-600" id="count-strikes">0</span>
+<div class="flex justify-center gap-1 mt-2">
+<button class="bg-slate-50 border px-2.5 py-0.5 rounded shadow-sm text-slate-600 hover:bg-slate-100" onclick="modificarCuenta('strikes', -1)">-</button>
+<button class="bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded shadow-sm text-rose-700 hover:bg-rose-100" onclick="modificarCuenta('strikes', 1)">+</button>
+</div>
+</div>
+<div>
+<span class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1">OUTS</span>
+<span class="text-3xl font-black text-blue-600" id="count-outs">0</span>
+<div class="flex justify-center gap-1 mt-2">
+<button class="bg-slate-50 border px-2.5 py-0.5 rounded shadow-sm text-slate-600 hover:bg-slate-100" onclick="modificarCuenta('outs', -1)">-</button>
+<button class="bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded shadow-sm text-blue-700 hover:bg-blue-100" onclick="modificarCuenta('outs', 1)">+</button>
+</div>
+</div>
+</div><div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 flex flex-col justify-between" id="game-batter">
+<div>
+<span class="text-[10px] text-blue-600 font-bold tracking-widest uppercase">BATEADOR
+                                    ACTIVO:</span>
+<h4 class="text-2xl font-black text-slate-800 mt-1" id="nombre-bateador-actual">
+                                    Cargando...</h4>
+<div class="mt-4 p-3 bg-slate-50 rounded-xl border border-slate-100 text-xs">
+<span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Registro
+                                        del Juego de Hoy:</span>
+<div class="grid grid-cols-4 gap-2 text-center font-bold text-slate-700">
+<div class="bg-white p-1.5 rounded border"><span class="block text-[9px] text-slate-400">AB</span><span id="stats-hoy-ab">0</span></div>
+<div class="bg-white p-1.5 rounded border"><span class="block text-[9px] text-slate-400">H</span><span id="stats-hoy-h">0</span></div>
+<div class="bg-white p-1.5 rounded border"><span class="block text-[9px] text-slate-400">RBI</span><span id="stats-hoy-rbi">0</span></div>
+<div class="bg-white p-1.5 rounded border text-rose-600"><span class="block text-[9px] text-slate-400">K</span><span id="stats-hoy-k">0</span></div>
+</div>
+</div>
+<div class="mt-3">
+<label class="block text-[9px] text-slate-400 font-bold uppercase mb-1">Cambiar
+                                        Bateador de Emergencia:</label>
+<select class="w-full border p-1.5 rounded-lg text-xs bg-slate-50 font-bold text-slate-700 focus:outline-none" id="select-forzar-bateador" onchange="forzarCambioBateadorActivo()"></select>
+</div>
+</div>
+</div><div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 flex flex-col items-center justify-center relative" id="game-field">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest absolute top-3">DIAMANTE · CORREDORES</span>
+<div class="w-28 h-28 border border-dashed border-slate-200 relative mt-6 sport-field">
+<div class="base w-7 h-7 bg-slate-100 border border-slate-300 absolute -top-3.5 left-1/2 -translate-x-1/2 rounded flex items-center justify-center text-[10px] font-black text-slate-500" id="base-2" onclick="conmutarBaseManual(2)">
+                                    2B</div>
+<div class="base w-7 h-7 bg-slate-100 border border-slate-300 absolute top-1/2 -translate-y-1/2 -left-3.5 rounded flex items-center justify-center text-[10px] font-black text-slate-500" id="base-3" onclick="conmutarBaseManual(3)">
+                                    3B</div>
+<div class="base w-7 h-7 bg-slate-100 border border-slate-300 absolute top-1/2 -translate-y-1/2 -right-3.5 rounded flex items-center justify-center text-[10px] font-black text-slate-500" id="base-1" onclick="conmutarBaseManual(1)">
+                                    1B</div>
+<div class="base home-plate w-8 h-8 bg-blue-900 absolute -bottom-4 left-1/2 -translate-x-1/2 flex items-end justify-center pb-0.5 text-[9px] font-black text-white" id="base-hp" onclick="anotarCarreraPorHomePlate()">
+                                    HP</div>
+</div>
+</div><div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 overflow-x-auto" id="game-score">
+<div class="flex justify-between items-center mb-3">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">📋
+                                MARCADOR DEL ENCUENTRO</span>
+<span class="text-[10px] font-black text-amber-600 bg-amber-50 px-2 py-0.5 rounded-md" id="label-dias-restantes"></span>
+</div>
+<table class="min-w-full table-fixed border-collapse text-center text-sm font-bold">
+<thead>
+<tr class="bg-slate-100 text-slate-500 text-xs border-b border-slate-200">
+<th class="w-1/4 py-2 px-3 text-left uppercase tracking-wider">Equipos</th>
+<th class="w-16">1</th>
+<th class="w-16">2</th>
+<th class="w-16">3</th>
+<th class="w-16">4</th>
+<th class="w-16">5</th>
+<th class="w-16">6</th>
+<th class="w-16">7</th>
+<th class="w-16">8</th>
+<th class="w-16">9</th>
+<th class="w-16 bg-blue-50 text-blue-900 font-black border-l">C</th>
+<th class="w-16 bg-emerald-50 text-emerald-900 font-black">H</th>
+<th class="w-16 bg-rose-50 text-rose-900 font-black">E</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 text-slate-800">
+<tr class="h-12">
+<td class="text-left py-2 px-3">
+<input class="w-full font-black text-slate-700 bg-transparent focus:text-blue-600 focus:outline-none uppercase tracking-wider cursor-pointer" id="input-name-visitante" onchange="actualizarNombresEquipos()" type="text" value="VISITANTE"/>
+</td>
+<td class="font-normal text-slate-400" id="v-i1">-</td>
+<td class="font-normal text-slate-400" id="v-i2">-</td>
+<td class="font-normal text-slate-400" id="v-i3">-</td>
+<td class="font-normal text-slate-400" id="v-i4">-</td>
+<td class="font-normal text-slate-400" id="v-i5">-</td>
+<td class="font-normal text-slate-400" id="v-i6">-</td>
+<td class="font-normal text-slate-400" id="v-i7">-</td>
+<td class="font-normal text-slate-400" id="v-i8">-</td>
+<td class="font-normal text-slate-400" id="v-i9">-</td>
+<td class="text-xl font-black text-blue-900 bg-blue-50/50 border-l" id="carreras-visitante">0</td>
+<td class="text-lg font-bold text-emerald-700 bg-emerald-50/50" id="hits-visitante">
+                                        0</td>
+<td class="text-lg font-bold text-rose-600 bg-rose-50/50" id="errores-visitante">0
+                                    </td>
+</tr>
+<tr class="h-12">
+<td class="text-left py-2 px-3">
+<input class="w-full font-black text-slate-700 bg-transparent focus:text-blue-600 focus:outline-none uppercase tracking-wider cursor-pointer" id="input-name-local" onchange="actualizarNombresEquipos()" type="text" value="LOCAL"/>
+</td>
+<td class="font-normal text-slate-400" id="l-i1">-</td>
+<td class="font-normal text-slate-400" id="l-i2">-</td>
+<td class="font-normal text-slate-400" id="l-i3">-</td>
+<td class="font-normal text-slate-400" id="l-i4">-</td>
+<td class="font-normal text-slate-400" id="l-i5">-</td>
+<td class="font-normal text-slate-400" id="l-i6">-</td>
+<td class="font-normal text-slate-400" id="l-i7">-</td>
+<td class="font-normal text-slate-400" id="l-i8">-</td>
+<td class="font-normal text-slate-400" id="l-i9">-</td>
+<td class="text-xl font-black text-blue-900 bg-blue-50/50 border-l" id="carreras-local">0</td>
+<td class="text-lg font-bold text-emerald-700 bg-emerald-50/50" id="hits-local">0
+                                    </td>
+<td class="text-lg font-bold text-rose-600 bg-rose-50/50" id="errores-local">0</td>
+</tr>
+</tbody>
+</table>
+<div class="flex flex-wrap justify-between items-center mt-4 pt-4 border-t border-slate-100 gap-4">
+<div class="text-xs bg-slate-100 px-3 py-1.5 rounded-lg text-slate-600">
+                                Estado: <span class="font-black text-slate-900" id="label-inning">1 ▲ (Alta)</span>
+</div>
+<div class="flex gap-4 text-xs">
+<div class="flex items-center gap-1.5">
+<span class="text-slate-400 font-bold uppercase">VIS:</span>
+<button class="bg-slate-100 px-2 py-0.5 rounded font-bold hover:bg-slate-200" onclick="modificarCarreraManual('visitante', -1)">-</button>
+<button class="bg-slate-100 px-2 py-0.5 rounded font-bold hover:bg-slate-200" onclick="modificarCarreraManual('visitante', 1)">+</button>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="text-slate-400 font-bold uppercase">LOC:</span>
+<button class="bg-slate-100 px-2 py-0.5 rounded font-bold hover:bg-slate-200" onclick="modificarCarreraManual('local', -1)">-</button>
+<button class="bg-slate-100 px-2 py-0.5 rounded font-bold hover:bg-slate-200" onclick="modificarCarreraManual('local', 1)">+</button>
+</div>
+</div>
+</div>
+</div><div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 space-y-4 h-fit" id="game-lineup">
+<div class="border-b pb-2 flex justify-between items-center">
+<div>
+<h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">📋 Alineación en Vivo
                             </h3>
-                            <p class="text-sm font-black text-blue-900 uppercase mt-0.5"
-                                id="nombre-equipo-lineup-label">VISITANTE</p>
-                        </div>
-                        <span
-                            class="text-[10px] bg-emerald-50 text-emerald-700 font-bold px-2.5 py-0.5 rounded-full">Bateando</span>
-                    </div>
-                    <div id="lista-lineup-lateral" class="space-y-2 max-h-[380px] overflow-y-auto pr-1"></div>
-
-                    <div class="border-t pt-3 mt-2 space-y-2">
-                        <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest block">➕ Entrada
+<p class="text-sm font-black text-blue-900 uppercase mt-0.5" id="nombre-equipo-lineup-label">VISITANTE</p>
+</div>
+<span class="text-[10px] bg-emerald-50 text-emerald-700 font-bold px-2.5 py-0.5 rounded-full">Bateando</span>
+</div>
+<div class="space-y-2 max-h-[380px] overflow-y-auto pr-1" id="lista-lineup-lateral"></div>
+<div class="border-t pt-3 mt-2 space-y-2">
+<span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest block">➕ Entrada
                             Rápida de Jugador</span>
-                        <div class="flex gap-1">
-                            <select id="nuevo-jugador-equipo"
-                                class="border text-[11px] rounded-lg bg-slate-50 p-1 font-bold">
-                                <option value="visitante">✈️ VIS</option>
-                                <option value="local">🏠 LOC</option>
-                            </select>
-                            <input type="text" id="nuevo-jugador-nombre" placeholder="Nombre"
-                                class="w-full border text-[11px] rounded-lg p-1 focus:outline-none">
-                            <button onclick="agregarJugadorAlRoster()"
-                                class="bg-blue-600 text-white font-bold px-2 rounded-lg text-xs">➕</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div id="seccion-pestaña-stats" class="space-y-6 hidden">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 flex flex-col justify-between">
-                    <div>
-                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-2">💾
+<div class="flex gap-1">
+<select class="border text-[11px] rounded-lg bg-slate-50 p-1 font-bold" id="nuevo-jugador-equipo">
+<option value="visitante">✈️ VIS</option>
+<option value="local">🏠 LOC</option>
+</select>
+<input class="w-full border text-[11px] rounded-lg p-1 focus:outline-none" id="nuevo-jugador-nombre" placeholder="Nombre" type="text"/>
+<button class="bg-blue-600 text-white font-bold px-2 rounded-lg text-xs" onclick="agregarJugadorAlRoster()">➕</button>
+</div>
+</div>
+</div><section class="bg-white rounded-2xl p-4 border mb-4" id="reglas-pro"><h3 class="font-bold text-lg">Reglamento y sustituciones</h3><div class="flex flex-wrap gap-2 items-center mt-2"><select class="border rounded p-2" id="modalidad" onchange="cambiarReglamento(this.value)"><option value="beisbol">Béisbol · 9 entradas</option><option value="softball">Softball · 7 entradas</option></select><select class="border rounded p-2" id="equipo-cambio"><option value="visitante">Visitante</option><option value="local">Local</option></select><button class="probtn" onclick="sustituirBateador()">Sustituir bateador</button><button class="probtn" onclick="cambiarPitcher()">Cambiar pitcher</button></div><div class="text-sm mt-3" id="pitchers-pro"></div><div class="text-xs mt-2 max-h-32 overflow-auto" id="cambios-pro"></div><p class="text-xs mt-2">Cambios sin reingreso automático. El anotador confirma las jugadas especiales y el cierre.</p></section></div>
+</div>
+<div class="space-y-6 hidden" id="seccion-pestaña-stats">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 flex flex-col justify-between">
+<div>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-2">💾
                             ACCIÓN DE FINALIZACIÓN</span>
-                        <p class="text-xs text-slate-500 mb-4">Usa este botón una vez termine el partido oficial para
+<p class="text-xs text-slate-500 mb-4">Usa este botón una vez termine el partido oficial para
                             consolidar las estadísticas acumuladas.</p>
-                    </div>
-                    <button onclick="finalizarPartidoYRegistrarRecord()"
-                        class="w-full bg-slate-900 hover:bg-black text-white font-bold py-3 rounded-xl text-xs uppercase tracking-wider shadow-sm transition-all">
+</div>
+<button class="w-full bg-slate-900 hover:bg-black text-white font-bold py-3 rounded-xl text-xs uppercase tracking-wider shadow-sm transition-all" onclick="finalizarPartidoYRegistrarRecord()">
                         Finalizar Encuentro Oficial
                     </button>
-                </div>
-
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5">
-                    <span
-                        class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block border-b pb-2 mb-2">📊
+</div>
+<div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block border-b pb-2 mb-2">📊
                         STANDINGS DE LA TEMPORADA (G/P)</span>
-                    <table class="min-w-full text-xs text-left">
-                        <thead>
-                            <tr class="text-slate-400 font-semibold border-b">
-                                <th class="py-2">Club</th>
-                                <th class="text-center">JJ</th>
-                                <th class="text-center text-emerald-600">G</th>
-                                <th class="text-center text-rose-500">P</th>
-                                <th class="text-center">PCT</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-100 font-bold text-slate-700">
-                            <tr>
-                                <td class="py-2.5 uppercase text-slate-800" id="td-label-visitante">VISITANTE</td>
-                                <td class="text-center font-normal" id="jj-visitante">0</td>
-                                <td class="text-center text-emerald-600" id="g-visitante">0</td>
-                                <td class="text-center text-rose-500" id="p-visitante">0</td>
-                                <td class="text-center text-blue-900" id="pct-visitante">.000</td>
-                            </tr>
-                            <tr>
-                                <td class="py-2.5 uppercase text-slate-800" id="td-label-local">LOCAL</td>
-                                <td class="text-center font-normal" id="jj-local">0</td>
-                                <td class="text-center text-emerald-600" id="g-local">0</td>
-                                <td class="text-center text-rose-500" id="p-local">0</td>
-                                <td class="text-center text-blue-900" id="pct-local">.000</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5">
-                <div class="flex flex-wrap justify-between items-center mb-4 gap-4">
-                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">📈 REGISTROS
+<table class="min-w-full text-xs text-left">
+<thead>
+<tr class="text-slate-400 font-semibold border-b">
+<th class="py-2">Club</th>
+<th class="text-center">JJ</th>
+<th class="text-center text-emerald-600">G</th>
+<th class="text-center text-rose-500">P</th>
+<th class="text-center">PCT</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 font-bold text-slate-700">
+<tr>
+<td class="py-2.5 uppercase text-slate-800" id="td-label-visitante">VISITANTE</td>
+<td class="text-center font-normal" id="jj-visitante">0</td>
+<td class="text-center text-emerald-600" id="g-visitante">0</td>
+<td class="text-center text-rose-500" id="p-visitante">0</td>
+<td class="text-center text-blue-900" id="pct-visitante">.000</td>
+</tr>
+<tr>
+<td class="py-2.5 uppercase text-slate-800" id="td-label-local">LOCAL</td>
+<td class="text-center font-normal" id="jj-local">0</td>
+<td class="text-center text-emerald-600" id="g-local">0</td>
+<td class="text-center text-rose-500" id="p-local">0</td>
+<td class="text-center text-blue-900" id="pct-local">.000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5">
+<div class="flex flex-wrap justify-between items-center mb-4 gap-4">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">📈 REGISTROS
                         HISTÓRICOS GENERALES</span>
-                    <div class="flex items-center gap-2">
-                        <select id="filtro-equipo-stats" onchange="renderizarTablaHistorial()"
-                            class="border p-2 rounded-xl text-xs bg-slate-50 font-bold text-slate-700 uppercase focus:outline-none">
-                            <option value="TODOS">🌍 Ver Todos</option>
-                            <option value="VISITANTE" id="opt-filtro-visitante">VISITANTE</option>
-                            <option value="LOCAL" id="opt-filtro-local">LOCAL</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="overflow-x-auto rounded-xl border border-slate-200">
-                    <table class="min-w-full text-xs text-left">
-                        <thead class="bg-slate-900 text-white font-bold">
-                            <tr>
-                                <th class="py-3 px-4">Jugador</th>
-                                <th>Club</th>
-                                <th class="text-center">AB</th>
-                                <th class="text-center">H</th>
-                                <th class="text-center text-amber-400">RBI</th>
-                                <th class="text-center">H1</th>
-                                <th class="text-center">H2</th>
-                                <th class="text-center">H3</th>
-                                <th class="text-center text-yellow-400">HR</th>
-                                <th class="text-center">BB</th>
-                                <th class="text-center">HBP</th>
-                                <th class="text-center text-rose-400">K</th>
-                                <th class="py-3 px-4 text-center bg-blue-900">AVG</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tabla-historial-acumulado"
-                            class="divide-y divide-slate-200 font-bold text-slate-700 bg-white"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-    <script type="module">
+<div class="flex items-center gap-2">
+<select class="border p-2 rounded-xl text-xs bg-slate-50 font-bold text-slate-700 uppercase focus:outline-none" id="filtro-equipo-stats" onchange="renderizarTablaHistorial()">
+<option value="TODOS">🌍 Ver Todos</option>
+<option id="opt-filtro-visitante" value="VISITANTE">VISITANTE</option>
+<option id="opt-filtro-local" value="LOCAL">LOCAL</option>
+</select>
+</div>
+</div>
+<div class="overflow-x-auto rounded-xl border border-slate-200">
+<table class="min-w-full text-xs text-left">
+<thead class="bg-slate-900 text-white font-bold">
+<tr>
+<th class="py-3 px-4">Jugador</th>
+<th>Club</th>
+<th class="text-center">AB</th>
+<th class="text-center">H</th>
+<th class="text-center text-amber-400">RBI</th>
+<th class="text-center">H1</th>
+<th class="text-center">H2</th>
+<th class="text-center">H3</th>
+<th class="text-center text-yellow-400">HR</th>
+<th class="text-center">BB</th>
+<th class="text-center">HBP</th>
+<th class="text-center text-rose-400">K</th>
+<th class="py-3 px-4 text-center bg-blue-900">AVG</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 font-bold text-slate-700 bg-white" id="tabla-historial-acumulado"></tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getFirestore, doc, setDoc, onSnapshot, getDoc, getDocFromServer } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
@@ -997,5 +891,4 @@
         window.foulPro=()=>{if(!listo||!obtenerEquipoActivo().lineup.length)return;if(estadoJuego.countStrikes<2)modificarCuenta('strikes',1);};
     </script>
 </body>
-
 </html>
