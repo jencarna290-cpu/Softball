@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Softball Pro Premium V2.0.3</title>
+    <title>Softball Pro Premium V2.1.0</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .base {
@@ -27,7 +27,12 @@
             clip-path: polygon(50% 0%, 100% 50%, 100% 100%, 0% 100%, 0% 50%);
         }
     .probtn{background:#1d4ed8;color:white;padding:9px 13px;border-radius:9px;font-weight:700;font-size:13px}.oscuro{background:#172033;color:#dbeafe}.oscuro .bg-white{background:#25334b;color:#e2e8f0}.oscuro input,.oscuro select{color:#111827;background:#f1f5f9}@media print{nav,button,#seccion-auth,#bloqueo-licencia{display:none!important}} </style>
-</head>
+<style>
+:root{--accent:#1d4ed8}body{background:#eef2f7!important;font-family:system-ui,sans-serif}#app-nav{background:#101c33;box-shadow:none}#app-nav>.container{max-width:none;padding:12px 20px}#app-nav h1{font-size:18px;overflow-wrap:anywhere}#sidebar{position:fixed;top:0;bottom:0;width:224px;background:#101c33;color:#dbe5f5;padding:20px 12px;z-index:55;overflow:auto}#sidebar .brand{font-weight:900;font-size:17px;padding:8px 10px 24px}#sidebar small{display:block;color:#94a3b8;font-size:10px;letter-spacing:2px;margin-top:6px}.side-label{font-size:10px;color:#94a3b8;letter-spacing:1.4px;padding:18px 10px 8px}#sidebar button{display:block;width:100%;text-align:left;padding:11px 10px;border-radius:8px;font-size:13px;font-weight:600}#sidebar button:hover,#sidebar button:focus-visible{background:var(--accent);color:white}.probtn{background:var(--accent)}.toolbar-pro{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0}.toolbar-pro #sync{margin-left:auto;font-size:12px;color:#475569}#workspace{max-width:none;padding:14px 20px}#workspace .space-y-6>:not([hidden])~:not([hidden]){margin-top:12px}#workspace .gap-6{gap:12px}#workspace .p-6,#workspace .p-5{padding:14px}#workspace .rounded-2xl{border-radius:12px}#workspace button{min-height:30px}#workspace .text-slate-400{color:#64748b}#workspace table input{width:100%;min-width:85px}#workspace table{min-width:540px}#seccion-auth{overflow:auto}body.oscuro{background:#172033!important}body.oscuro #workspace .text-slate-400{color:#cbd5e1}body.oscuro #workspace #sync{color:#cbd5e1}
+@media(min-width:1000px){#app-nav,#workspace{margin-left:224px;width:calc(100% - 224px)}#seccion-pestaña-anotar>div{grid-template-columns:minmax(0,2.4fr) minmax(250px,1fr)}#seccion-pestaña-anotar>div>div:first-child{grid-column:auto}#seccion-pestaña-anotar>div>div:first-child>div:nth-child(2){padding:8px}#seccion-pestaña-anotar>div>div:first-child>div:nth-child(3){margin-top:10px}}
+@media(max-width:999px){#sidebar{position:static;width:100%;display:flex;gap:5px;overflow:auto;padding:7px}#sidebar .brand,#sidebar .side-label{display:none}#sidebar button{width:auto;white-space:nowrap;background:#24334d}#app-nav{position:static}#workspace{padding:10px}#app-nav h1{font-size:16px}}
+@media print{#sidebar,.toolbar-pro,#perfil-pro{display:none!important}#workspace{margin:0;width:100%}}
+</style></head>
 
 <body class="bg-slate-50 font-sans text-slate-800">
 
@@ -36,7 +41,7 @@
             <div class="text-center">
                 <span class="text-5xl">🏟️</span>
                 <h2 class="text-2xl font-black text-slate-900 mt-2">SOFTBALL</h2>
-                <p class="text-xs text-slate-400 mt-1">Registra tus ligas y estadísticas de forma segura y privada</p><p class="text-xs text-blue-600">Versión 2.0.3</p>
+                <p class="text-xs text-slate-400 mt-1">Registra tus ligas y estadísticas de forma segura y privada</p><p class="text-xs text-blue-600">Versión 2.1.0</p>
             </div>
 
             <div class="space-y-4">
@@ -92,17 +97,17 @@
         </div>
     </div>
 
-    <nav class="bg-blue-900 text-white shadow-md sticky top-0 z-50">
+    <nav id="app-nav" class="bg-blue-900 text-white shadow-md sticky top-0 z-50">
         <div class="container mx-auto flex flex-col sm:flex-row justify-between items-center p-4 gap-4">
-            <h1 class="text-xl font-bold tracking-wider">⚾ LOS AMIGOS J.S AUSENTES</h1>
+            <h1 class="text-xl font-bold tracking-wider">⚾ Softball Pro</h1>
 
             <div class="flex items-center gap-4">
                 <div class="flex bg-blue-950 p-1 rounded-xl border border-blue-800">
-                    <button id="btn-nav-anotar" onclick="cambiarPestaña('anotar')"
+                    <button id="btn-nav-anotar" onclick="vistaPro('anotar')"
                         class="px-4 py-2 text-xs font-bold rounded-lg transition-all bg-blue-600 text-white shadow-sm">
                         🏟️ Anotar Encuentro
                     </button>
-                    <button id="btn-nav-stats" onclick="cambiarPestaña('stats')"
+                    <button id="btn-nav-stats" onclick="vistaPro('stats')"
                         class="px-4 py-2 text-xs font-bold rounded-lg transition-all text-slate-400 hover:text-white">
                         📊 Historial y Estadísticas
                     </button>
@@ -113,8 +118,10 @@
         </div>
     </nav>
 
-    <div class="container mx-auto p-4 max-w-7xl space-y-6">
-        <div class="flex flex-wrap gap-2 items-center bg-white border rounded-xl p-3"><button class="probtn" onclick="deshacer()">↶ Deshacer</button><button class="probtn" onclick="document.getElementById('extra').classList.toggle('hidden');panelExtra()">Gestión deportiva</button><button class="probtn" onclick="exportar()">Respaldo JSON</button><button class="probtn" onclick="csv()">Excel / CSV</button><button class="probtn" onclick="window.print()">Imprimir / PDF</button><button class="probtn" onclick="document.body.classList.toggle('oscuro')">Modo oscuro</button><span id="sync" class="text-xs">Esperando conexión</span></div>
+    <aside id="sidebar"><div class="brand">⚾ SOFTBALL PRO <small>PREMIUM · V2.1</small></div><div class="side-label">COMPETICIÓN</div><button onclick="vistaPro('anotar')">▣ &nbsp; Anotar encuentro</button><button onclick="vistaPro('stats')">▥ &nbsp; Historial y estadísticas</button><button onclick="vistaPro('gestion')">♜ &nbsp; Equipos y calendario</button><div class="side-label">ADMINISTRACIÓN</div><button onclick="vistaPro('perfil')">⚙ &nbsp; Personalizar equipo</button><button onclick="exportar()">↓ &nbsp; Respaldo JSON</button><button onclick="csv()">↓ &nbsp; Excel / CSV</button><button onclick="window.print()">▤ &nbsp; Imprimir / PDF</button><button onclick="document.body.classList.toggle('oscuro')">◐ &nbsp; Modo oscuro</button></aside>
+    <div id="workspace" class="container mx-auto p-4 max-w-7xl space-y-6">
+    <section id="perfil-pro" class="hidden bg-white rounded-2xl border p-5 space-y-4"><h2 class="text-xl font-black">Personaliza tu aplicación</h2><p class="text-sm text-slate-500">Tu identidad se guarda en tu cuenta, sin afectar a otros usuarios.</p><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><label>Nombre de tu equipo<input id="pro-equipo" maxlength="80" class="block w-full border rounded-lg p-3" placeholder="Ej. Los Amigos"></label><label>Nombre de la liga<input id="pro-liga" maxlength="80" class="block w-full border rounded-lg p-3" placeholder="Ej. Liga de Softball"></label><label>Color principal<input id="pro-color" type="color" class="block h-12 w-full border rounded-lg"></label></div><button class="probtn" onclick="guardarPerfilPro()">Guardar personalización</button><button class="probtn" onclick="vistaPro('anotar')">Volver al encuentro</button><p id="perfil-msg" role="status" class="text-sm"></p></section>
+        <div class="toolbar-pro"><button class="probtn" onclick="deshacer()">↶ Deshacer jugada</button><button class="probtn" onclick="vistaPro('perfil')">⚙ Personalizar</button><button class="probtn" onclick="vistaPro('anotar')">Anotar</button><span id="sync" role="status">Conectando…</span></div>
         <section id="extra" class="hidden bg-white rounded-xl border p-4 space-y-3"><h2 class="font-black text-xl">Gestión deportiva</h2><div class="flex flex-wrap gap-2"><input id="liga" class="border p-2" placeholder="Liga"><input id="entradas" type="number" min="1" max="30" class="border p-2 w-24"><button class="probtn" onclick="ajustes()">Guardar ajustes</button></div><div class="flex gap-2"><input id="equipoNuevo" class="border p-2" placeholder="Nuevo equipo"><button class="probtn" onclick="altaEquipo()">Agregar equipo</button><button class="probtn" onclick="generarCalendario()">Generar todos contra todos</button></div><div id="equiposLista"></div><div id="calendarioLista"></div><h3 class="font-bold">Encuentros archivados</h3><div id="archivoLista"></div></section>
 
         <div id="seccion-pestaña-anotar" class="space-y-6">
@@ -499,7 +506,7 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        let usuarioActual = null, listo = false, archivo = [], undo = [], configuracion = {liga:'LOS AMIGOS J.S AUSENTES', entradas:7}, equipos = [], calendario = [];
+        let usuarioActual = null, listo = false, archivo = [], undo = [], configuracion = {liga:'Softball Pro', equipo:'', color:'#1d4ed8', entradas:7}, equipos = [], calendario = [];
         const esc = x => String(x ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
         document.getElementById('reset-pass').onclick = async()=>{try{await sendPasswordResetEmail(auth,document.getElementById('auth-email').value.trim()); mostrarErrorAuth('Si la cuenta existe, revisa tu correo.');}catch(e){mostrarErrorAuth('No se pudo solicitar el correo. Verifica la dirección.');}};
         document.getElementById('show-pass').onclick=()=>{const e=document.getElementById('auth-password');e.type=e.type==='password'?'text':'password';};
@@ -602,7 +609,7 @@
                             const d=snap.data();
                             estadoJuego=d.estadoJuego||estadoJuego;lineupVisitante=d.lineupVisitante||[];lineupLocal=d.lineupLocal||[];historialJugadores=d.historialJugadores||{};recordsEquipos=d.recordsEquipos||recordsEquipos;archivo=d.archivo||[];configuracion=d.configuracion||configuracion;equipos=d.equipos||[];calendario=(d.calendario||[]).map(m=>Array.isArray(m)?m:[m.visitante,m.local]);
                         }
-                        listo=true;faseAcceso='listo';refrescar();document.getElementById('auth-password').value='';limpiarErrorAuth();pantalla.classList.add('hidden');
+                        listo=true;faseAcceso='listo';refrescar();document.getElementById('sync').textContent=snap.metadata.hasPendingWrites?'Guardando…':snap.metadata.fromCache?'Sin conexión · caché':'Conectado';document.getElementById('auth-password').value='';limpiarErrorAuth();pantalla.classList.add('hidden');
                     }catch(e){listo=false;console.error(e);mostrarErrorAuth('Error al cargar los datos: '+e.message);pantalla.classList.remove('hidden');}
                 },e=>{clearTimeout(espera);if(version!==sesionVersion)return;listo=false;console.error(e.code);mostrarErrorAuth(authMsg(e));pantalla.classList.remove('hidden');});
             }catch(e){if(version!==sesionVersion)return;console.error(e);mostrarErrorAuth(authMsg(e)+' '+(e.code?'':e.message));}
@@ -959,8 +966,15 @@
             document.getElementById('pct-local').innerText = pctL;
         }
     
-        window.panelExtra=function(){if(!listo)return;document.getElementById('liga').value=configuracion.liga;document.getElementById('entradas').value=configuracion.entradas;document.querySelector('nav h1').textContent='⚾ '+configuracion.liga;document.getElementById('equiposLista').textContent=equipos.join(' · ');document.getElementById('calendarioLista').innerHTML=calendario.map((m,i)=>`<div>${i+1}. ${esc(m[0])} vs ${esc(m[1])} <button class="probtn" onclick="cargarEncuentro(${i})">Seleccionar</button></div>`).join('');document.getElementById('archivoLista').innerHTML=archivo.slice().reverse().map(m=>`<div>${esc(m.fecha.slice(0,10))} | ${esc(m.estado.nombreVisitante)} ${m.estado.carrerasVisitante} - ${m.estado.carrerasLocal} ${esc(m.estado.nombreLocal)}</div>`).join('');};
-        window.ajustes=()=>{if(!listo)return;configuracion={liga:document.getElementById('liga').value.trim()||'SOFTBALL',entradas:Math.max(1,Math.min(30,Number(document.getElementById('entradas').value)||7))};panelExtra();guardarEnCloudPrivado();};
+        function aplicarIdentidad(){
+          const nombre=configuracion.equipo||configuracion.liga||'Softball Pro';
+          document.querySelector('nav h1').textContent='⚾ '+nombre;
+          document.documentElement.style.setProperty('--accent',/^#[0-9a-f]{6}$/i.test(configuracion.color||'')?configuracion.color:'#1d4ed8');
+        }
+        window.vistaPro=function(v){if(!listo)return;document.getElementById('perfil-pro').classList.toggle('hidden',v!=='perfil');document.getElementById('extra').classList.toggle('hidden',v!=='gestion');cambiarPestaña(v==='stats'?'stats':'anotar');if(v==='perfil'||v==='gestion')document.getElementById('seccion-pestaña-anotar').classList.add('hidden');if(v==='perfil'){document.getElementById('pro-equipo').value=configuracion.equipo||'';document.getElementById('pro-liga').value=configuracion.liga||'';document.getElementById('pro-color').value=/^#[0-9a-f]{6}$/i.test(configuracion.color||'')?configuracion.color:'#1d4ed8';document.getElementById('perfil-msg').textContent='';}if(v==='gestion')panelExtra();window.scrollTo(0,0);};
+        window.guardarPerfilPro=async function(){if(!listo)return;const equipo=document.getElementById('pro-equipo').value.trim();if(!equipo){document.getElementById('perfil-msg').textContent='Escribe el nombre de tu equipo.';return;}configuracion={...configuracion,equipo,liga:document.getElementById('pro-liga').value.trim()||'Softball Pro',color:document.getElementById('pro-color').value};if(!equipos.includes(equipo.toUpperCase()))equipos.push(equipo.toUpperCase());aplicarIdentidad();await guardarEnCloudPrivado();document.getElementById('perfil-msg').textContent=document.getElementById('sync').textContent;};
+        window.panelExtra=function(){if(!listo)return;document.getElementById('liga').value=configuracion.liga;document.getElementById('entradas').value=configuracion.entradas;aplicarIdentidad();document.getElementById('equiposLista').textContent=equipos.join(' · ');document.getElementById('calendarioLista').innerHTML=calendario.map((m,i)=>`<div>${i+1}. ${esc(m[0])} vs ${esc(m[1])} <button class="probtn" onclick="cargarEncuentro(${i})">Seleccionar</button></div>`).join('');document.getElementById('archivoLista').innerHTML=archivo.slice().reverse().map(m=>`<div>${esc(m.fecha.slice(0,10))} | ${esc(m.estado.nombreVisitante)} ${m.estado.carrerasVisitante} - ${m.estado.carrerasLocal} ${esc(m.estado.nombreLocal)}</div>`).join('');};
+        window.ajustes=()=>{if(!listo)return;configuracion={...configuracion,liga:document.getElementById('liga').value.trim()||'SOFTBALL',entradas:Math.max(1,Math.min(30,Number(document.getElementById('entradas').value)||7))};panelExtra();guardarEnCloudPrivado();};
         window.altaEquipo=()=>{if(!listo)return;const e=document.getElementById('equipoNuevo');const n=e.value.trim().toUpperCase();if(n&&!equipos.includes(n)){equipos.push(n);e.value='';panelExtra();guardarEnCloudPrivado();}};
         window.generarCalendario=()=>{if(!listo||!confirm('Reemplazar calendario?'))return;calendario=[];for(let i=0;i<equipos.length;i++)for(let j=i+1;j<equipos.length;j++)calendario.push([equipos[i],equipos[j]]);panelExtra();guardarEnCloudPrivado();};
         window.cargarEncuentro=i=>{if(!listo||estadoJuego.carrerasLocal||estadoJuego.carrerasVisitante||estadoJuego.inningActual!==1||estadoJuego.outs||[...lineupLocal,...lineupVisitante].some(j=>j.ab||j.bb||j.hbp||j.sf))return alert('Finaliza el encuentro actual primero.');if(!confirm('Cambiar equipos y vaciar alineaciones actuales?'))return;recordar();[estadoJuego.nombreVisitante,estadoJuego.nombreLocal]=calendario[i];lineupLocal=[];lineupVisitante=[];refrescar();guardarEnCloudPrivado();};
