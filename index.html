@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scorekeeper Pro - Entrada Manual</title>
+    <title>Softball Pro Premium V2.0</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .base {
@@ -26,7 +26,7 @@
         .home-plate {
             clip-path: polygon(50% 0%, 100% 50%, 100% 100%, 0% 100%, 0% 50%);
         }
-    </style>
+    .probtn{background:#1d4ed8;color:white;padding:9px 13px;border-radius:9px;font-weight:700;font-size:13px}.oscuro{background:#172033;color:#dbeafe}.oscuro .bg-white{background:#25334b;color:#e2e8f0}.oscuro input,.oscuro select{color:#111827;background:#f1f5f9}@media print{nav,button,#seccion-auth,#bloqueo-licencia{display:none!important}} </style>
 </head>
 
 <body class="bg-slate-50 font-sans text-slate-800">
@@ -62,7 +62,7 @@
                     Registrarse
                 </button>
             </div>
-            <p id="auth-error" class="text-center text-xs font-bold text-rose-600 hidden"></p>
+            <div class="flex justify-between text-sm text-blue-700"><button id="reset-pass">Olvidé mi contraseña</button><button id="show-pass">Mostrar contraseña</button></div><button id="retry-session" class="text-xs text-slate-600" type="button">Cerrar sesión y reintentar</button><p id="auth-error" class="text-center text-xs font-bold text-rose-600 hidden"></p>
         </div>
     </div>
 
@@ -114,6 +114,8 @@
     </nav>
 
     <div class="container mx-auto p-4 max-w-7xl space-y-6">
+        <div class="flex flex-wrap gap-2 items-center bg-white border rounded-xl p-3"><button class="probtn" onclick="deshacer()">↶ Deshacer</button><button class="probtn" onclick="document.getElementById('extra').classList.toggle('hidden');panelExtra()">Gestión deportiva</button><button class="probtn" onclick="exportar()">Respaldo JSON</button><button class="probtn" onclick="csv()">Excel / CSV</button><button class="probtn" onclick="window.print()">Imprimir / PDF</button><button class="probtn" onclick="document.body.classList.toggle('oscuro')">Modo oscuro</button><span id="sync" class="text-xs">Esperando conexión</span></div>
+        <section id="extra" class="hidden bg-white rounded-xl border p-4 space-y-3"><h2 class="font-black text-xl">Gestión deportiva</h2><div class="flex flex-wrap gap-2"><input id="liga" class="border p-2" placeholder="Liga"><input id="entradas" type="number" min="1" max="30" class="border p-2 w-24"><button class="probtn" onclick="ajustes()">Guardar ajustes</button></div><div class="flex gap-2"><input id="equipoNuevo" class="border p-2" placeholder="Nuevo equipo"><button class="probtn" onclick="altaEquipo()">Agregar equipo</button><button class="probtn" onclick="generarCalendario()">Generar todos contra todos</button></div><div id="equiposLista"></div><div id="calendarioLista"></div><h3 class="font-bold">Encuentros archivados</h3><div id="archivoLista"></div></section>
 
         <div id="seccion-pestaña-anotar" class="space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -150,7 +152,7 @@
                                 <tr class="h-12">
                                     <td class="text-left py-2 px-3">
                                         <input type="text" id="input-name-visitante"
-                                            oninput="actualizarNombresEquipos()" value="VISITANTE"
+                                            onchange="actualizarNombresEquipos()" value="VISITANTE"
                                             class="w-full font-black text-slate-700 bg-transparent focus:text-blue-600 focus:outline-none uppercase tracking-wider cursor-pointer">
                                     </td>
                                     <td id="v-i1" class="font-normal text-slate-400">-</td>
@@ -171,7 +173,7 @@
                                 </tr>
                                 <tr class="h-12">
                                     <td class="text-left py-2 px-3">
-                                        <input type="text" id="input-name-local" oninput="actualizarNombresEquipos()"
+                                        <input type="text" id="input-name-local" onchange="actualizarNombresEquipos()"
                                             value="LOCAL"
                                             class="w-full font-black text-slate-700 bg-transparent focus:text-blue-600 focus:outline-none uppercase tracking-wider cursor-pointer">
                                     </td>
@@ -338,7 +340,7 @@
                                 class="bg-purple-600 hover:bg-purple-700 text-white font-black py-3 rounded-xl text-sm shadow-sm">🪓
                                 K</button>
 
-                            <div class="col-span-2 flex gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                            <button class="probtn" onclick="anotarTurno('GO')">Rolata</button><button class="probtn" onclick="anotarTurno('FO')">Fly out</button><button class="probtn" onclick="anotarTurno('SF')">Sacrificio</button><button class="probtn" onclick="anotarTurno('DP')">Doble play</button><div class="col-span-2 flex gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
                                 <input type="text" id="input-jugada-manual"
                                     onkeydown="if(event.key === 'Enter') registrarJugadaManual()"
                                     placeholder="Escribe jugada..."
@@ -477,7 +479,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getFirestore, doc, setDoc, onSnapshot, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         // ==========================================
@@ -497,8 +499,22 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        let usuarioActual = null;
-        let suscripcionRealtime = null;
+        let usuarioActual = null, listo = false, archivo = [], undo = [], configuracion = {liga:'LOS AMIGOS J.S AUSENTES', entradas:7}, equipos = [], calendario = [];
+        const esc = x => String(x ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        document.getElementById('reset-pass').onclick = async()=>{try{await sendPasswordResetEmail(auth,document.getElementById('auth-email').value.trim()); mostrarErrorAuth('Si la cuenta existe, revisa tu correo.');}catch(e){mostrarErrorAuth('No se pudo solicitar el correo. Verifica la dirección.');}};
+        document.getElementById('show-pass').onclick=()=>{const e=document.getElementById('auth-password');e.type=e.type==='password'?'text':'password';};
+        function captura(){return JSON.parse(JSON.stringify({estadoJuego,lineupVisitante,lineupLocal,historialJugadores,recordsEquipos,archivo,configuracion,equipos,calendario}));}
+        function restaurar(d){({estadoJuego,lineupVisitante,lineupLocal,historialJugadores,recordsEquipos,archivo,configuracion,equipos,calendario}=d);}
+        function recordar(){undo.push(captura());if(undo.length>30)undo.shift();}
+        window.deshacer=()=>{if(!listo||!undo.length)return;restaurar(undo.pop()); refrescar();guardarEnCloudPrivado();};
+        function refrescar(){document.getElementById('input-name-visitante').value=estadoJuego.nombreVisitante;document.getElementById('input-name-local').value=estadoJuego.nombreLocal;actualizarNombresEquiposUI();sincronizarVistaAnotadorCompleto();actualizarTablaPosicionesUI();renderizarTablaHistorial();panelExtra();}
+
+        document.getElementById('retry-session').onclick=async()=>{try{await signOut(auth);limpiarErrorAuth();}catch(e){mostrarErrorAuth(authMsg(e));}};
+        let suscripcionRealtime = null, sesionVersion = 0;
+        let faseAcceso = 'Inicializando';
+        function limite(promesa, fase, ms=15000){let timer;return Promise.race([promesa,new Promise((_,reject)=>{timer=setTimeout(()=>{const e=new Error(fase);e.code='timeout/'+fase;reject(e);},ms);})]).finally(()=>clearTimeout(timer));}
+        const authMsg = (e) => ({'auth/invalid-credential':'Correo o contraseña incorrectos.','auth/wrong-password':'Contraseña incorrecta.','auth/user-disabled':'Cuenta deshabilitada.','auth/network-request-failed':'No hay conexión con Firebase.','auth/too-many-requests':'Demasiados intentos. Espera antes de intentar nuevamente.','auth/operation-not-allowed':'Acceso por correo deshabilitado.','permission-denied':'Firestore no permite leer los datos de esta cuenta.'}[e.code] || (String(e.code||'').startsWith('timeout/')?'Tiempo agotado en '+e.message+'. Revisa conexión y configuración de Firebase.':'No se pudo completar la operación.'))+' ('+(e.code||e.name||'error')+')';
+
 
         // Variables de Control Interno del Formato Original
         let estadoJuego = {
@@ -513,15 +529,9 @@
         };
 
         let recordsEquipos = { visitante: { j: 0, g: 0, p: 0 }, local: { j: 0, g: 0, p: 0 } };
-        let lineupVisitante = [
-            { id: "V1", nombre: "CARLOS MARTÍNEZ", ab: 0, rbi: 0, h1: 0, h2: 0, h3: 0, hr: 0, bb: 0, hbp: 0, e: 0, k: 0 },
-            { id: "V2", nombre: "MANNY RAMÍREZ", ab: 0, rbi: 0, h1: 0, h2: 0, h3: 0, hr: 0, bb: 0, hbp: 0, e: 0, k: 0 }
-        ];
-        let lineupLocal = [
-            { id: "L1", nombre: "DAVID ORTIZ", ab: 0, rbi: 0, h1: 0, h2: 0, h3: 0, hr: 0, bb: 0, hbp: 0, e: 0, k: 0 },
-            { id: "L2", nombre: "VLADIMIR GUERRERO", ab: 0, rbi: 0, h1: 0, h2: 0, h3: 0, hr: 0, bb: 0, hbp: 0, e: 0, k: 0 }
-        ];
+        let lineupVisitante = [], lineupLocal = [];
         let historialJugadores = {};
+        const inicial = captura();
 
         // CONTROL DE INTERFAZ DE REGISTRO / INGRESO
         document.getElementById("btn-register").addEventListener("click", async () => {
@@ -531,16 +541,22 @@
                 let res = await createUserWithEmailAndPassword(auth, email, pass);
                 // Guarda la estampa de tiempo del día 1 de registro seguro en la nube
                 await setDoc(doc(db, "usuarios", res.user.uid), { fechaRegistro: Date.now() });
-                limpiarErrorAuth();
-            } catch (err) { mostrarErrorAuth("Error de Registro: " + err.message); }
+                
+            } catch (err) { mostrarErrorAuth(authMsg(err)); }
         });
 
         document.getElementById("btn-login").addEventListener("click", async () => {
-            const email = document.getElementById("auth-email").value;
-            const pass = document.getElementById("auth-password").value;
-            try { await signInWithEmailAndPassword(auth, email, pass); limpiarErrorAuth(); }
-            catch (err) { mostrarErrorAuth("Acceso denegado. Revisa tu correo o contraseña."); }
+            const btn = document.getElementById('btn-login');
+            const email = document.getElementById('auth-email').value.trim();
+            const pass = document.getElementById('auth-password').value;
+            if (!email || !pass) return mostrarErrorAuth('Completa el correo y la contraseña.');
+            btn.disabled=true; btn.textContent='Conectando...';
+            mostrarErrorAuth('Verificando acceso con Firebase...');
+            try { await limite(signInWithEmailAndPassword(auth,email,pass),'authentication'); if(!listo && faseAcceso==='Inicializando') mostrarErrorAuth('Credenciales aceptadas. Esperando perfil...'); }
+            catch(e){ console.error('Inicio de sesión:',e.code); mostrarErrorAuth(authMsg(e)); }
+            finally {btn.disabled=false;btn.textContent='Ingresar';}
         });
+        document.getElementById('auth-password').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('btn-login').click();});
 
         document.getElementById("btn-logout").addEventListener("click", () => {
             if (suscripcionRealtime) suscripcionRealtime();
@@ -555,59 +571,45 @@
 
         // MANEJO DE EXPIRACIÓN Y SINCRONIZACIÓN PRIVADA EN VIVO
         onAuthStateChanged(auth, async (user) => {
-            if (user) {
-                usuarioActual = user;
-                document.getElementById("seccion-auth").classList.add("hidden");
-
-                // 1. Verificación remota segura de los 15 días de prueba
-                const userDoc = await getDoc(doc(db, "usuarios", user.uid));
-                let fechaRegistro = userDoc.exists() ? userDoc.data().fechaRegistro : Date.now();
-                let tiempoRestante = (fechaRegistro + (15 * 24 * 60 * 60 * 1000)) - Date.now();
-
-                if (tiempoRestante <= 0) {
-                    document.getElementById("bloqueo-licencia").classList.remove("hidden");
-                    return;
-                } else {
-                    let dias = Math.ceil(tiempoRestante / (1000 * 60 * 60 * 24));
-                    document.getElementById("label-dias-restantes").innerText = `⏱️ Periodo de prueba: ${dias} días restantes`;
-                }
-
-                // 2. Escucha exclusiva en la subcolección del usuario autenticado
-                suscripcionRealtime = onSnapshot(doc(db, "usuarios", usuarioActual.uid, "datos", "marcador"), (docSnap) => {
-                    if (docSnap.exists()) {
-                        const data = docSnap.data();
-                        estadoJuego = data.estadoJuego || estadoJuego;
-                        lineupVisitante = data.lineupVisitante || lineupVisitante;
-                        lineupLocal = data.lineupLocal || lineupLocal;
-                        historialJugadores = data.historialJugadores || historialJugadores;
-                        recordsEquipos = data.recordsEquipos || recordsEquipos;
-                    } else {
-                        // Carga inicial por defecto si la base de datos de este usuario está en blanco
-                        historialJugadores = {};
-                        lineupVisitante.forEach(j => historialJugadores[j.id] = { nombre: j.nombre, club: "VISITANTE", ab: 40, rbi: 15, h1: 10, h2: 2, h3: 0, hr: 2, bb: 4, hbp: 0, e: 0, k: 5 });
-                        lineupLocal.forEach(j => historialJugadores[j.id] = { nombre: j.nombre, club: "LOCAL", ab: 42, rbi: 18, h1: 12, h2: 3, h3: 1, hr: 3, bb: 6, hbp: 1, e: 0, k: 4 });
-                        guardarEnCloudPrivado();
-                    }
-
-                    document.getElementById("input-name-visitante").value = estadoJuego.nombreVisitante;
-                    document.getElementById("input-name-local").value = estadoJuego.nombreLocal;
-                    actualizarNombresEquiposUI();
-                    sincronizarVistaAnotadorCompleto();
-                    actualizarTablaPosicionesUI();
-                });
-
-            } else {
-                usuarioActual = null;
-                document.getElementById("seccion-auth").classList.remove("hidden");
-                document.getElementById("bloqueo-licencia").classList.add("hidden");
-            }
+            const version=++sesionVersion;
+            if(suscripcionRealtime){suscripcionRealtime();suscripcionRealtime=null;}
+            usuarioActual=user; listo=false; undo=[];
+            restaurar(JSON.parse(JSON.stringify(inicial)));
+            const pantalla=document.getElementById('seccion-auth');
+            pantalla.classList.remove('hidden');
+            document.getElementById('bloqueo-licencia').classList.add('hidden');
+            if(!user){faseAcceso='Inicializando';return;}
+            faseAcceso='perfil'; mostrarErrorAuth('Sesión autenticada. Cargando perfil y datos...');
+            try {
+                const userDoc=await limite(getDoc(doc(db,'usuarios',user.uid)),'perfil');
+                if(version!==sesionVersion)return;
+                const fecha=userDoc.exists()?userDoc.data().fechaRegistro:Date.now();
+                const fechaRegistro=typeof fecha?.toMillis==='function'?fecha.toMillis():Number(fecha);
+                if(!Number.isFinite(fechaRegistro))throw new Error('Fecha de registro inválida');
+                const restante=fechaRegistro+15*86400000-Date.now();
+                if(restante<=0){pantalla.classList.add('hidden');document.getElementById('bloqueo-licencia').classList.remove('hidden');return;}
+                document.getElementById('label-dias-restantes').textContent='Periodo de prueba: '+Math.ceil(restante/86400000)+' días restantes';
+                faseAcceso='marcador'; mostrarErrorAuth('Perfil leído. Cargando marcador...');
+                const espera=setTimeout(()=>{if(version===sesionVersion&&!listo)mostrarErrorAuth('Tiempo agotado al leer marcador (Firestore). Revisa conexión y reglas.');},15000);
+                suscripcionRealtime=onSnapshot(doc(db,'usuarios',user.uid,'datos','marcador'), snap=>{
+                    clearTimeout(espera);
+                    if(version!==sesionVersion)return;
+                    try{
+                        if(snap.exists()){
+                            const d=snap.data();
+                            estadoJuego=d.estadoJuego||estadoJuego;lineupVisitante=d.lineupVisitante||[];lineupLocal=d.lineupLocal||[];historialJugadores=d.historialJugadores||{};recordsEquipos=d.recordsEquipos||recordsEquipos;archivo=d.archivo||[];configuracion=d.configuracion||configuracion;equipos=d.equipos||[];calendario=(d.calendario||[]).map(m=>Array.isArray(m)?m:[m.visitante,m.local]);
+                        }
+                        listo=true;faseAcceso='listo';refrescar();limpiarErrorAuth();pantalla.classList.add('hidden');
+                    }catch(e){listo=false;console.error(e);mostrarErrorAuth('Error al cargar los datos: '+e.message);pantalla.classList.remove('hidden');}
+                },e=>{clearTimeout(espera);if(version!==sesionVersion)return;listo=false;console.error(e.code);mostrarErrorAuth(authMsg(e));pantalla.classList.remove('hidden');});
+            }catch(e){if(version!==sesionVersion)return;console.error(e);mostrarErrorAuth(authMsg(e)+' '+(e.code?'':e.message));}
         });
 
         async function guardarEnCloudPrivado() {
-            if (!usuarioActual) return;
+            if (!usuarioActual || !listo) return;
             await setDoc(doc(db, "usuarios", usuarioActual.uid, "datos", "marcador"), {
-                estadoJuego, lineupVisitante, lineupLocal, historialJugadores, recordsEquipos
-            });
+                estadoJuego, lineupVisitante, lineupLocal, historialJugadores, recordsEquipos, archivo, configuracion, equipos, calendario: calendario.map(m=>({visitante:m[0],local:m[1]}))
+            }, {merge:true}).then(()=>document.getElementById("sync").textContent="Guardado").catch(e=>document.getElementById("sync").textContent="Sin guardar: "+e.code);
         }
 
         // REPLICACIÓN EXACTA DE TODAS TUS FUNCIONES DE MÓDULO DE BÉISBOL
@@ -634,17 +636,17 @@
             let jugada = input.value.trim().toUpperCase();
             if (!jugada) return;
 
-            if (['H1', 'H2', 'H3', 'HR', 'BB', 'HBP', 'E', 'K'].includes(jugada)) {
+            if (['H1', 'H2', 'H3', 'HR', 'BB', 'HBP', 'E', 'K','GO','FO','SF','DP'].includes(jugada)) {
                 anotarTurno(jugada);
             } else {
-                alert(`Jugada registrada manualmente: ${jugada}`);
-                anotarTurno('K');
+                alert("Jugada no reconocida; no se registró ningún turno.");
             }
             input.value = "";
             input.focus();
         };
 
         window.actualizarNombresEquipos = function () {
+            if(!listo)return;
             let vName = document.getElementById("input-name-visitante").value.trim().toUpperCase() || "VISITANTE";
             let lName = document.getElementById("input-name-local").value.trim().toUpperCase() || "LOCAL";
             estadoJuego.nombreVisitante = vName; estadoJuego.nombreLocal = lName;
@@ -676,7 +678,8 @@
         }
 
         window.modificarCarreraManual = function (equipo, valor) {
-            let inn = estadoJuego.inningActual > 9 ? 9 : estadoJuego.inningActual;
+            if(!listo)return; recordar();
+            let inn = estadoJuego.inningActual;
             if (equipo === 'local') {
                 estadoJuego.carrerasLocal = Math.max(0, estadoJuego.carrerasLocal + valor);
                 estadoJuego.boxScore.local[inn] = Math.max(0, (estadoJuego.boxScore.local[inn] || 0) + valor);
@@ -692,6 +695,8 @@
         };
 
         window.modificarCuenta = function (tipo, valor) {
+            if(!listo)return;
+            if (!obtenerEquipoActivo().lineup.length && tipo!=="outs") return;
             if (tipo === 'bolas') {
                 estadoJuego.countBolas = Math.max(0, estadoJuego.countBolas + valor);
                 if (estadoJuego.countBolas >= 4) { alert("🚶 Base por bolas."); anotarTurno('BB'); return; }
@@ -699,16 +704,17 @@
                 estadoJuego.countStrikes = Math.max(0, estadoJuego.countStrikes + valor);
                 if (estadoJuego.countStrikes >= 3) { alert("🪓 Ponche (K)."); anotarTurno('K'); return; }
             } else if (tipo === 'outs') {
-                if (valor > 0) { agregarOut(); return; }
+                if (valor > 0) { recordar(); agregarOut(); guardarEnCloudPrivado(); return; }
                 else { estadoJuego.outs = Math.max(0, estadoJuego.outs - 1); }
             }
             sincronizarPizarraUI(); guardarEnCloudPrivado();
         };
 
         window.anotarTurno = function (evento) {
+            if(!listo)return;
             let activo = obtenerEquipoActivo();
             if (activo.lineup.length === 0) return;
-            let jugador = activo.lineup[estadoJuego[activo.indexKey]];
+            let jugador = activo.lineup[estadoJuego[activo.indexKey]]; if(!jugador)return; recordar();
 
             estadoJuego.countBolas = 0; estadoJuego.countStrikes = 0;
 
@@ -722,22 +728,31 @@
                     let corredoresEnBase = (estadoJuego.bases[1] ? 1 : 0) + (estadoJuego.bases[2] ? 1 : 0) + (estadoJuego.bases[3] ? 1 : 0);
                     let carrerasProducidas = corredoresEnBase + 1;
                     jugador.rbi += carrerasProducidas;
-                    let inn = estadoJuego.inningActual > 9 ? 9 : estadoJuego.inningActual;
+                    let inn = estadoJuego.inningActual;
                     if (estadoJuego.esParteAlta) {
-                        estadoJuego.carrerasVisitante += carrerasProducidas; estadoJuego.boxScore.visitante[inn] += carrerasProducidas;
+                        estadoJuego.carrerasVisitante += carrerasProducidas; estadoJuego.boxScore.visitante[inn] = (estadoJuego.boxScore.visitante[inn]||0)+carrerasProducidas;
                     } else {
-                        estadoJuego.carrerasLocal += carrerasProducidas; estadoJuego.boxScore.local[inn] += carrerasProducidas;
+                        estadoJuego.carrerasLocal += carrerasProducidas; estadoJuego.boxScore.local[inn] = (estadoJuego.boxScore.local[inn]||0)+carrerasProducidas;
                     }
                     estadoJuego.bases = { 1: false, 2: false, 3: false };
                     break;
                 case 'BB': jugador.bb++; break;
                 case 'HBP': jugador.hbp++; break;
                 case 'E': jugador.ab++; jugador.e++; if (estadoJuego.esParteAlta) estadoJuego.erroresLocal++; else estadoJuego.erroresVisitante++; break;
+                case 'GO': case 'FO': jugador.ab++; agregarOut(); break;
+                case 'SF': jugador.sf=(jugador.sf||0)+1; agregarOut(); break;
+                case 'DP': if(estadoJuego.outs<2){jugador.ab++; agregarOut(); agregarOut();}else{jugador.ab++; agregarOut();} break;
                 case 'K': jugador.ab++; jugador.k++; agregarOut(); break;
             }
 
+            if(['H1','H2','H3','BB','HBP','E'].includes(evento)){
+                const b=estadoJuego.bases; const n=evento==='H2'?2:evento==='H3'?3:1;
+                if(confirm('Aplicar avance sugerido de corredores? Puedes ajustar las bases manualmente.')){
+                    let runs=0; if(['BB','HBP','E'].includes(evento)){if(b[1]){if(b[2]){if(b[3])runs++;b[3]=true;}b[2]=true;}b[1]=true;}else{for(let i=3;i>=1;i--){if(b[i]){b[i]=false;if(i+n>3)runs++;else b[i+n]=true;}}b[n]=true;}
+                    if(runs){const k=estadoJuego.esParteAlta?'carrerasVisitante':'carrerasLocal';estadoJuego[k]+=runs;const box=estadoJuego.boxScore[activo.claveBox];box[estadoJuego.inningActual]=(box[estadoJuego.inningActual]||0)+runs;if(evento!=='E')jugador.rbi+=runs;}
+                }}
             estadoJuego[activo.indexKey] = (estadoJuego[activo.indexKey] + 1) % activo.lineup.length;
-            sincronizarVistaAnotadorCompleto();
+            sincronizarVistaAnotadorCompleto(); guardarEnCloudPrivado();
         };
 
         function agregarOut() {
@@ -752,10 +767,11 @@
         }
 
         window.forzarCambioBateadorActivo = function () {
+            if(!listo)return; recordar();
             let selector = document.getElementById("select-forzar-bateador");
             let activo = obtenerEquipoActivo();
             estadoJuego[activo.indexKey] = parseInt(selector.value);
-            sincronizarVistaAnotadorCompleto();
+            sincronizarVistaAnotadorCompleto(); guardarEnCloudPrivado();
         };
 
         function actualizarSelectorBateadores() {
@@ -764,7 +780,7 @@
             selector.innerHTML = "";
             activo.lineup.forEach((j, idx) => {
                 let op = document.createElement("option");
-                op.value = idx; op.text = `${idx + 1}. ${j.nombre}`;
+                op.value = idx; op.text = `${idx + 1}. ${esc(j.nombre)}`;
                 if (idx === estadoJuego[activo.indexKey]) op.selected = true;
                 selector.appendChild(op);
             });
@@ -782,7 +798,9 @@
             document.getElementById('count-outs').innerText = estadoJuego.outs;
             document.getElementById('label-inning').innerText = `${estadoJuego.inningActual} ${estadoJuego.esParteAlta ? '▲ (Alta)' : '▼ (Baja)'}`;
 
-            for (let i = 1; i <= 9; i++) {
+            const tabla=document.getElementById('v-i1').closest('table');
+            for(let i=10;i<=estadoJuego.inningActual;i++){if(!document.getElementById('v-i'+i)){const rows=tabla.rows;for(let r=0;r<3;r++){const c=document.createElement(r===0?'th':'td');if(r===0)c.textContent=i;else c.id=(r===1?'v':'l')+'-i'+i;rows[r].insertBefore(c,rows[r].cells[rows[r].cells.length-3]);}}}
+            for (let i = 1; i <= tabla.rows[0].cells.length-4; i++) {
                 let cellV = document.getElementById(`v-i${i}`); let cellL = document.getElementById(`l-i${i}`);
                 if (estadoJuego.inningActual >= i) {
                     cellV.innerText = estadoJuego.boxScore.visitante[i] !== undefined ? estadoJuego.boxScore.visitante[i] : 0;
@@ -811,7 +829,7 @@
                     <div class="flex items-center justify-between p-3 rounded-xl border text-xs ${esActivo ? 'bg-yellow-50 border-yellow-400 font-bold ring-1 ring-yellow-400' : 'bg-slate-50 border-slate-100 text-slate-700'}">
                         <div class="flex items-center gap-2">
                             <span class="w-5 h-5 flex items-center justify-center rounded-full text-[10px] ${esActivo ? 'bg-yellow-500 text-white font-black' : 'bg-slate-200 text-slate-500'}">${index + 1}</span>
-                            <span>${jugador.nombre}</span>
+                            <span>${esc(jugador.nombre)}</span>
                         </div>
                         <div class="bg-white px-2 py-0.5 rounded border text-slate-900 font-mono font-bold">${jugador.ab}-${hitsTotales}</div>
                     </div>`;
@@ -821,6 +839,7 @@
         function sincronizarVistaAnotadorCompleto() {
             let activo = obtenerEquipoActivo();
             if (activo.lineup.length > 0) {
+                estadoJuego[activo.indexKey]=Math.min(activo.lineup.length-1,Math.max(0,estadoJuego[activo.indexKey]||0));
                 let jugadorActual = activo.lineup[estadoJuego[activo.indexKey]];
                 document.getElementById("nombre-bateador-actual").innerText = `${estadoJuego[activo.indexKey] + 1}. ${jugadorActual.nombre}`;
                 document.getElementById("stats-hoy-ab").innerText = jugadorActual.ab;
@@ -828,13 +847,14 @@
                 document.getElementById("stats-hoy-rbi").innerText = jugadorActual.rbi;
                 document.getElementById("stats-hoy-k").innerText = jugadorActual.k;
             }
+            else {document.getElementById("nombre-bateador-actual").textContent="Agrega jugadores"; for(const k of ["ab","h","rbi","k"])document.getElementById("stats-hoy-"+k).textContent="0";}
             dibujarLineupLateral();
             sincronizarPizarraUI();
             actualizarSelectorBateadores();
-            guardarEnCloudPrivado();
         }
 
         window.agregarJugadorAlRoster = function () {
+            if(!listo)return; recordar();
             const input = document.getElementById("nuevo-jugador-nombre");
             const nombre = input.value.trim().toUpperCase();
             const equipoSeleccionado = document.getElementById("nuevo-jugador-equipo").value;
@@ -848,13 +868,15 @@
             let tagClub = equipoSeleccionado === "visitante" ? estadoJuego.nombreVisitante : estadoJuego.nombreLocal;
             historialJugadores[idUnico] = { nombre: nombre, club: tagClub, ab: 0, rbi: 0, h1: 0, h2: 0, h3: 0, hr: 0, bb: 0, hbp: 0, e: 0, k: 0 };
             input.value = "";
-            sincronizarVistaAnotadorCompleto();
+            sincronizarVistaAnotadorCompleto(); guardarEnCloudPrivado();
         };
 
         window.finalizarPartidoYRegistrarRecord = function () {
+            if(!listo)return;
             if (estadoJuego.carrerasLocal === estadoJuego.carrerasVisitante) { alert("No se permiten empates."); return; }
             if (!confirm("¿Deseas cerrar el encuentro?")) return;
 
+            recordar(); archivo.push({id:crypto.randomUUID(),fecha:new Date().toISOString(),estado:JSON.parse(JSON.stringify(estadoJuego)),visitante:JSON.parse(JSON.stringify(lineupVisitante)),local:JSON.parse(JSON.stringify(lineupLocal))});
             recordsEquipos.visitante.j++; recordsEquipos.local.j++;
             if (estadoJuego.carrerasVisitante > estadoJuego.carrerasLocal) { recordsEquipos.visitante.g++; recordsEquipos.local.p++; }
             else { recordsEquipos.local.g++; recordsEquipos.visitante.p++; }
@@ -869,8 +891,8 @@
             procesarCierreLineup(lineupVisitante, estadoJuego.nombreVisitante);
             procesarCierreLineup(lineupLocal, estadoJuego.nombreLocal);
 
-            lineupVisitante.forEach(j => { j.ab = 0; j.rbi = 0; j.h1 = 0; j.h2 = 0; j.h3 = 0; j.hr = 0; j.bb = 0; j.hbp = 0; j.e = 0; j.k = 0; });
-            lineupLocal.forEach(j => { j.ab = 0; j.rbi = 0; j.h1 = 0; j.h2 = 0; j.h3 = 0; j.hr = 0; j.bb = 0; j.hbp = 0; j.e = 0; j.k = 0; });
+            lineupVisitante.forEach(j => { j.ab = 0; j.rbi = 0; j.h1 = 0; j.h2 = 0; j.h3 = 0; j.hr = 0; j.bb = 0; j.hbp = 0; j.e = 0; j.k = 0; j.sf=0; });
+            lineupLocal.forEach(j => { j.ab = 0; j.rbi = 0; j.h1 = 0; j.h2 = 0; j.h3 = 0; j.hr = 0; j.bb = 0; j.hbp = 0; j.e = 0; j.k = 0; j.sf=0; });
 
             estadoJuego.carrerasLocal = 0; estadoJuego.carrerasVisitante = 0; estadoJuego.hitsVisitante = 0; estadoJuego.hitsLocal = 0; estadoJuego.erroresVisitante = 0; estadoJuego.erroresLocal = 0;
             estadoJuego.outs = 0; estadoJuego.countBolas = 0; estadoJuego.countStrikes = 0; estadoJuego.inningActual = 1; estadoJuego.esParteAlta = true;
@@ -898,8 +920,8 @@
                 let avg = j.ab > 0 ? (hits / j.ab).toFixed(3).replace(/^0/, '') : '.000';
                 tbody.innerHTML += `
                     <tr class="hover:bg-slate-50 border-b border-slate-100">
-                        <td class="py-2.5 px-4 font-bold text-slate-800">${j.nombre}</td>
-                        <td class="text-xs text-blue-700 font-semibold uppercase">${j.club}</td>
+                        <td class="py-2.5 px-4 font-bold text-slate-800">${esc(j.nombre)}</td>
+                        <td class="text-xs text-blue-700 font-semibold uppercase">${esc(j.club)}</td>
                         <td class="text-center font-normal">${j.ab}</td>
                         <td class="text-center text-blue-900">${hits}</td>
                         <td class="text-center text-amber-600">${j.rbi || 0}</td>
@@ -916,6 +938,7 @@
         }
 
         window.conmutarBaseManual = function (b) {
+            if(!listo)return; recordar();
             estadoJuego.bases[b] = !estadoJuego.bases[b]; sincronizarPizarraUI(); guardarEnCloudPrivado();
         };
 
@@ -931,6 +954,15 @@
             document.getElementById('p-local').innerText = recordsEquipos.local.p;
             document.getElementById('pct-local').innerText = pctL;
         }
+    
+        window.panelExtra=function(){if(!listo)return;document.getElementById('liga').value=configuracion.liga;document.getElementById('entradas').value=configuracion.entradas;document.querySelector('nav h1').textContent='⚾ '+configuracion.liga;document.getElementById('equiposLista').textContent=equipos.join(' · ');document.getElementById('calendarioLista').innerHTML=calendario.map((m,i)=>`<div>${i+1}. ${esc(m[0])} vs ${esc(m[1])} <button class="probtn" onclick="cargarEncuentro(${i})">Seleccionar</button></div>`).join('');document.getElementById('archivoLista').innerHTML=archivo.slice().reverse().map(m=>`<div>${esc(m.fecha.slice(0,10))} | ${esc(m.estado.nombreVisitante)} ${m.estado.carrerasVisitante} - ${m.estado.carrerasLocal} ${esc(m.estado.nombreLocal)}</div>`).join('');};
+        window.ajustes=()=>{if(!listo)return;configuracion={liga:document.getElementById('liga').value.trim()||'SOFTBALL',entradas:Math.max(1,Math.min(30,Number(document.getElementById('entradas').value)||7))};panelExtra();guardarEnCloudPrivado();};
+        window.altaEquipo=()=>{if(!listo)return;const e=document.getElementById('equipoNuevo');const n=e.value.trim().toUpperCase();if(n&&!equipos.includes(n)){equipos.push(n);e.value='';panelExtra();guardarEnCloudPrivado();}};
+        window.generarCalendario=()=>{if(!listo||!confirm('Reemplazar calendario?'))return;calendario=[];for(let i=0;i<equipos.length;i++)for(let j=i+1;j<equipos.length;j++)calendario.push([equipos[i],equipos[j]]);panelExtra();guardarEnCloudPrivado();};
+        window.cargarEncuentro=i=>{if(!listo||estadoJuego.carrerasLocal||estadoJuego.carrerasVisitante||estadoJuego.inningActual!==1||estadoJuego.outs||[...lineupLocal,...lineupVisitante].some(j=>j.ab||j.bb||j.hbp||j.sf))return alert('Finaliza el encuentro actual primero.');if(!confirm('Cambiar equipos y vaciar alineaciones actuales?'))return;recordar();[estadoJuego.nombreVisitante,estadoJuego.nombreLocal]=calendario[i];lineupLocal=[];lineupVisitante=[];refrescar();guardarEnCloudPrivado();};
+        function descargar(nombre,contenido,tipo){const a=document.createElement('a');const u=URL.createObjectURL(new Blob([contenido],{type:tipo}));a.href=u;a.download=nombre;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+        window.exportar=()=>{if(listo)descargar('softball-respaldo.json',JSON.stringify(captura(),null,2),'application/json');};
+        window.csv=()=>{if(!listo)return;const q=v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';const rows=[['Jugador','Club','AB','H','HR','RBI','AVG','OBP (sin SF histórico)','SLG']];for(const j of Object.values(historialJugadores)){const h=j.h1+j.h2+j.h3+j.hr;rows.push([j.nombre,j.club,j.ab,h,j.hr,j.rbi,j.ab?h/j.ab:0,(j.ab+j.bb+j.hbp)?(h+j.bb+j.hbp)/(j.ab+j.bb+j.hbp):0,j.ab?(j.h1+2*j.h2+3*j.h3+4*j.hr)/j.ab:0]);}descargar('estadisticas.csv','\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv;charset=utf-8');};
     </script>
 </body>
 
