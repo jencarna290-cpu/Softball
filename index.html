@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Softball Pro Premium V2.0</title>
+    <title>Softball Pro Premium V2.0.3</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .base {
@@ -36,7 +36,7 @@
             <div class="text-center">
                 <span class="text-5xl">🏟️</span>
                 <h2 class="text-2xl font-black text-slate-900 mt-2">SOFTBALL</h2>
-                <p class="text-xs text-slate-400 mt-1">Registra tus ligas y estadísticas de forma segura y privada</p>
+                <p class="text-xs text-slate-400 mt-1">Registra tus ligas y estadísticas de forma segura y privada</p><p class="text-xs text-blue-600">Versión 2.0.3</p>
             </div>
 
             <div class="space-y-4">
@@ -480,7 +480,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, doc, setDoc, onSnapshot, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, doc, setDoc, onSnapshot, getDoc, getDocFromServer } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         // ==========================================
         // REEMPLAZA ESTO CON TUS CREDENCIALES REALES:
@@ -509,11 +509,11 @@
         window.deshacer=()=>{if(!listo||!undo.length)return;restaurar(undo.pop()); refrescar();guardarEnCloudPrivado();};
         function refrescar(){document.getElementById('input-name-visitante').value=estadoJuego.nombreVisitante;document.getElementById('input-name-local').value=estadoJuego.nombreLocal;actualizarNombresEquiposUI();sincronizarVistaAnotadorCompleto();actualizarTablaPosicionesUI();renderizarTablaHistorial();panelExtra();}
 
-        document.getElementById('retry-session').onclick=async()=>{try{await signOut(auth);limpiarErrorAuth();}catch(e){mostrarErrorAuth(authMsg(e));}};
+        document.getElementById('retry-session').onclick=async()=>{try{await limite(signOut(auth),'cerrar sesión');limpiarErrorAuth();}catch(e){mostrarErrorAuth(authMsg(e));}};
         let suscripcionRealtime = null, sesionVersion = 0;
         let faseAcceso = 'Inicializando';
         function limite(promesa, fase, ms=15000){let timer;return Promise.race([promesa,new Promise((_,reject)=>{timer=setTimeout(()=>{const e=new Error(fase);e.code='timeout/'+fase;reject(e);},ms);})]).finally(()=>clearTimeout(timer));}
-        const authMsg = (e) => ({'auth/invalid-credential':'Correo o contraseña incorrectos.','auth/wrong-password':'Contraseña incorrecta.','auth/user-disabled':'Cuenta deshabilitada.','auth/network-request-failed':'No hay conexión con Firebase.','auth/too-many-requests':'Demasiados intentos. Espera antes de intentar nuevamente.','auth/operation-not-allowed':'Acceso por correo deshabilitado.','permission-denied':'Firestore no permite leer los datos de esta cuenta.'}[e.code] || (String(e.code||'').startsWith('timeout/')?'Tiempo agotado en '+e.message+'. Revisa conexión y configuración de Firebase.':'No se pudo completar la operación.'))+' ('+(e.code||e.name||'error')+')';
+        const authMsg = (e) => ({'auth/invalid-credential':'Correo o contraseña incorrectos.','auth/wrong-password':'Contraseña incorrecta.','auth/user-disabled':'Cuenta deshabilitada.','auth/network-request-failed':'No hay conexión con Firebase.','auth/too-many-requests':'Demasiados intentos. Espera antes de intentar nuevamente.','auth/operation-not-allowed':'Acceso por correo deshabilitado.','auth/invalid-api-key':'Clave API de Firebase inválida.','auth/unauthorized-domain':'Dominio no autorizado.','unavailable':'Firestore no disponible.','permission-denied':'Firestore no permite leer los datos de esta cuenta.'}[e.code] || (String(e.code||'').startsWith('timeout/')?'Tiempo agotado en '+e.message+'. Revisa conexión y configuración de Firebase.':'No se pudo completar la operación.'))+' ('+(e.code||e.name||'error')+')';
 
 
         // Variables de Control Interno del Formato Original
@@ -552,7 +552,7 @@
             if (!email || !pass) return mostrarErrorAuth('Completa el correo y la contraseña.');
             btn.disabled=true; btn.textContent='Conectando...';
             mostrarErrorAuth('Verificando acceso con Firebase...');
-            try { await limite(signInWithEmailAndPassword(auth,email,pass),'authentication'); if(!listo && faseAcceso==='Inicializando') mostrarErrorAuth('Credenciales aceptadas. Esperando perfil...'); }
+            try { const res = await limite(signInWithEmailAndPassword(auth,email,pass),'authentication'); await cargarSesion(res.user); }
             catch(e){ console.error('Inicio de sesión:',e.code); mostrarErrorAuth(authMsg(e)); }
             finally {btn.disabled=false;btn.textContent='Ingresar';}
         });
@@ -570,7 +570,8 @@
         function limpiarErrorAuth() { document.getElementById("auth-error").classList.add("hidden"); }
 
         // MANEJO DE EXPIRACIÓN Y SINCRONIZACIÓN PRIVADA EN VIVO
-        onAuthStateChanged(auth, async (user) => {
+        async function cargarSesion(user) {
+            if(user && auth.currentUser?.uid !== user.uid) return;
             const version=++sesionVersion;
             if(suscripcionRealtime){suscripcionRealtime();suscripcionRealtime=null;}
             usuarioActual=user; listo=false; undo=[];
@@ -578,12 +579,13 @@
             const pantalla=document.getElementById('seccion-auth');
             pantalla.classList.remove('hidden');
             document.getElementById('bloqueo-licencia').classList.add('hidden');
-            if(!user){faseAcceso='Inicializando';return;}
+            if(!user){faseAcceso='Inicializando';limpiarErrorAuth();return;}
             faseAcceso='perfil'; mostrarErrorAuth('Sesión autenticada. Cargando perfil y datos...');
             try {
-                const userDoc=await limite(getDoc(doc(db,'usuarios',user.uid)),'perfil');
+                const userDoc=await limite(getDocFromServer(doc(db,'usuarios',user.uid)),'perfil');
                 if(version!==sesionVersion)return;
-                const fecha=userDoc.exists()?userDoc.data().fechaRegistro:Date.now();
+                if(!userDoc.exists()) throw new Error('No existe el perfil usuarios/'+user.uid+'. Revisa el registro original en Firestore.');
+                const fecha=userDoc.data().fechaRegistro;
                 const fechaRegistro=typeof fecha?.toMillis==='function'?fecha.toMillis():Number(fecha);
                 if(!Number.isFinite(fechaRegistro))throw new Error('Fecha de registro inválida');
                 const restante=fechaRegistro+15*86400000-Date.now();
@@ -591,7 +593,8 @@
                 document.getElementById('label-dias-restantes').textContent='Periodo de prueba: '+Math.ceil(restante/86400000)+' días restantes';
                 faseAcceso='marcador'; mostrarErrorAuth('Perfil leído. Cargando marcador...');
                 const espera=setTimeout(()=>{if(version===sesionVersion&&!listo)mostrarErrorAuth('Tiempo agotado al leer marcador (Firestore). Revisa conexión y reglas.');},15000);
-                suscripcionRealtime=onSnapshot(doc(db,'usuarios',user.uid,'datos','marcador'), snap=>{
+                suscripcionRealtime=onSnapshot(doc(db,'usuarios',user.uid,'datos','marcador'), {includeMetadataChanges:true}, snap=>{
+                    if(snap.metadata.fromCache && !listo)return;
                     clearTimeout(espera);
                     if(version!==sesionVersion)return;
                     try{
@@ -599,11 +602,12 @@
                             const d=snap.data();
                             estadoJuego=d.estadoJuego||estadoJuego;lineupVisitante=d.lineupVisitante||[];lineupLocal=d.lineupLocal||[];historialJugadores=d.historialJugadores||{};recordsEquipos=d.recordsEquipos||recordsEquipos;archivo=d.archivo||[];configuracion=d.configuracion||configuracion;equipos=d.equipos||[];calendario=(d.calendario||[]).map(m=>Array.isArray(m)?m:[m.visitante,m.local]);
                         }
-                        listo=true;faseAcceso='listo';refrescar();limpiarErrorAuth();pantalla.classList.add('hidden');
+                        listo=true;faseAcceso='listo';refrescar();document.getElementById('auth-password').value='';limpiarErrorAuth();pantalla.classList.add('hidden');
                     }catch(e){listo=false;console.error(e);mostrarErrorAuth('Error al cargar los datos: '+e.message);pantalla.classList.remove('hidden');}
                 },e=>{clearTimeout(espera);if(version!==sesionVersion)return;listo=false;console.error(e.code);mostrarErrorAuth(authMsg(e));pantalla.classList.remove('hidden');});
             }catch(e){if(version!==sesionVersion)return;console.error(e);mostrarErrorAuth(authMsg(e)+' '+(e.code?'':e.message));}
-        });
+        }
+        onAuthStateChanged(auth, user => { if(!user || !document.getElementById('btn-login').disabled) cargarSesion(user).catch(e=>mostrarErrorAuth(authMsg(e))); }, e=>mostrarErrorAuth(authMsg(e)));
 
         async function guardarEnCloudPrivado() {
             if (!usuarioActual || !listo) return;
