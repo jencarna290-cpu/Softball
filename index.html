@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Softball Pro Premium V2.4.0</title>
+<title>Softball Pro Premium V2.5.0</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
         .base {
@@ -40,6 +40,8 @@
 @media(max-width:1100px){#seccion-pestaña-anotar>#game-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#game-grid>#game-actions{grid-column:1/-1;grid-row:1}#game-grid>#game-count{grid-column:1/-1;grid-row:2}#game-grid>#game-batter{grid-column:1;grid-row:3}#game-grid>#game-field{grid-column:2;grid-row:3}#game-grid>#game-score{grid-column:1/-1;grid-row:4}#game-grid>#game-lineup{grid-column:1/-1;grid-row:5}#game-grid>#reglas-pro{grid-row:6}}
 @media(max-width:520px){#workspace{padding:10px}#game-actions>div{grid-template-columns:repeat(2,minmax(0,1fr))}#game-actions .col-span-2{grid-column:1/-1}#game-grid>#game-batter,#game-grid>#game-field{grid-column:1/-1;grid-row:auto}#game-grid>#game-score,#game-grid>#game-lineup,#game-grid>#reglas-pro{grid-row:auto}#game-grid>#game-count{grid-row:auto}#game-grid>#game-actions{grid-row:auto}#game-count button{min-width:34px}#game-score table{min-width:540px}}
 @media print{#game-grid>#game-score{background:white!important;color:black!important}#game-score td,#game-score tbody,#game-score input{color:black!important}#game-grid>#game-actions{display:none!important}}
+</style><style>
+#score-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;background:linear-gradient(120deg,#102b3b,#14243c);color:#fff;border-radius:16px;padding:14px 24px;box-shadow:0 5px 16px #10233720;margin-top:0!important}.score-team{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 16px}.score-team label{grid-column:1;font-size:10px;letter-spacing:.15em;color:#a9c8d5;font-weight:700}.score-team input{grid-column:1;min-width:0;width:100%;background:transparent!important;color:white!important;font-size:clamp(14px,2vw,23px);font-weight:800;border-bottom:1px dashed #ffffff50;padding:4px 0}.score-team strong{grid-column:2;grid-row:1/3;font-size:clamp(36px,5vw,60px);line-height:1;font-variant-numeric:tabular-nums;color:#a7f3d0}.score-separator{color:#7795a8;font-size:25px}#match-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px!important;margin-bottom:10px}#match-inning{font-weight:700;font-size:13px;margin-right:auto}#finish-top{background:#be123c;color:white;border-radius:9px;padding:10px 16px;font-weight:800;font-size:13px}#finish-top:disabled{opacity:.55}#finish-status{font-size:12px;flex-basis:100%}#finish-status:empty{display:none}#workspace .sport-heading{margin-bottom:4px;padding-block:0}#workspace .toolbar-pro{margin-top:4px;margin-bottom:6px;min-height:0}#seccion-pestaña-anotar>#game-grid{margin-top:0!important} @media(max-width:520px){#score-top{padding:12px;gap:8px}.score-team{gap:3px;grid-template-columns:1fr;text-align:center}.score-team strong{grid-column:1;grid-row:3}.score-team input{text-align:center}.score-team label{font-size:9px}} @media print{#score-top{background:white!important;color:black!important}.score-team input,.score-team strong{color:black!important}#match-controls{display:none}}
 </style></head>
 <body class="bg-slate-50 font-sans text-slate-800">
 <div class="fixed inset-0 bg-slate-900 z-[110] flex flex-col items-center justify-center p-6" id="seccion-auth">
@@ -47,7 +49,7 @@
 <div class="text-center">
 <span class="text-5xl">🏟️</span>
 <h2 class="text-2xl font-black text-slate-900 mt-2">SOFTBALL</h2>
-<p class="text-xs text-slate-400 mt-1">Registra tus ligas y estadísticas de forma segura y privada</p><p class="text-xs text-blue-600">Versión 2.4.0</p>
+<p class="text-xs text-slate-400 mt-1">Registra tus ligas y estadísticas de forma segura y privada</p><p class="text-xs text-blue-600">Versión 2.5.0</p>
 </div>
 <div class="space-y-4">
 <div>
@@ -109,12 +111,12 @@
 </div>
 </div>
 </nav>
-<aside id="sidebar"><div class="brand">⚾ SOFTBALL PRO <small>GAME CENTER · V2.4</small></div><div class="side-label">COMPETICIÓN</div><button class="selected" data-view="anotar" onclick="vistaPro('anotar')">▣   Anotar encuentro</button><button data-view="stats" onclick="vistaPro('stats')">▥   Historial y estadísticas</button><button data-view="gestion" onclick="vistaPro('gestion')">♜   Equipos y calendario</button><div class="side-label">ADMINISTRACIÓN</div><button data-view="perfil" onclick="vistaPro('perfil')">⚙   Personalizar equipo</button><button onclick="exportar()">↓   Respaldo JSON</button><button onclick="csv()">↓   Excel / CSV</button><button onclick="window.print()">▤   Imprimir / PDF</button><button onclick="document.body.classList.toggle('oscuro')">◐   Modo oscuro</button></aside>
+<aside id="sidebar"><div class="brand">⚾ SOFTBALL PRO <small>GAME CENTER · V2.5</small></div><div class="side-label">COMPETICIÓN</div><button class="selected" data-view="anotar" onclick="vistaPro('anotar')">▣   Anotar encuentro</button><button data-view="stats" onclick="vistaPro('stats')">▥   Historial y estadísticas</button><button data-view="gestion" onclick="vistaPro('gestion')">♜   Equipos y calendario</button><div class="side-label">ADMINISTRACIÓN</div><button data-view="perfil" onclick="vistaPro('perfil')">⚙   Personalizar equipo</button><button onclick="exportar()">↓   Respaldo JSON</button><button onclick="csv()">↓   Excel / CSV</button><button onclick="window.print()">▤   Imprimir / PDF</button><button onclick="document.body.classList.toggle('oscuro')">◐   Modo oscuro</button></aside>
 <div class="container mx-auto p-4 max-w-7xl space-y-6" id="workspace">
 <section class="hidden bg-white rounded-2xl border p-5 space-y-4" id="perfil-pro"><h2 class="text-xl font-black">Personaliza tu aplicación</h2><p class="text-sm text-slate-500">Tu identidad se guarda en tu cuenta, sin afectar a otros usuarios.</p><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><label>Nombre de tu equipo<input class="block w-full border rounded-lg p-3" id="pro-equipo" maxlength="80" placeholder="Ej. Los Amigos"/></label><label>Nombre de la liga<input class="block w-full border rounded-lg p-3" id="pro-liga" maxlength="80" placeholder="Ej. Liga de Softball"/></label><label>Color principal<input class="block h-12 w-full border rounded-lg" id="pro-color" type="color"/></label></div><button class="probtn" onclick="guardarPerfilPro()">Guardar personalización</button><button class="probtn" onclick="vistaPro('anotar')">Volver al encuentro</button><p class="text-sm" id="perfil-msg" role="status"></p></section>
-<div class="sport-heading"><div><span class="sport-kicker">CENTRO DE COMPETICIÓN</span><h2 id="sport-title">Anotar encuentro</h2><p>Control de juego y estadísticas en tiempo real</p></div><span class="sport-edition">GAME CENTER / 04</span></div><div class="toolbar-pro"><button class="probtn" onclick="deshacer()">↶ Deshacer jugada</button><span id="sync" role="status">Conectando…</span></div>
+<div class="sport-heading"><div><span class="sport-kicker">CENTRO DE COMPETICIÓN</span><h2 id="sport-title">Anotar encuentro</h2><p>Control de juego y estadísticas en tiempo real</p></div><span class="sport-edition">GAME CENTER / 05</span></div><div class="toolbar-pro"><span id="sync" role="status">Conectando…</span></div>
 <section class="hidden bg-white rounded-xl border p-4 space-y-3" id="extra"><h2 class="font-black text-xl">Gestión deportiva</h2><div class="flex flex-wrap gap-2"><input class="border p-2" id="liga" placeholder="Liga"/><input class="border p-2 w-24" id="entradas" max="30" min="1" type="number"/><button class="probtn" onclick="ajustes()">Guardar ajustes</button></div><div class="flex gap-2"><input class="border p-2" id="equipoNuevo" placeholder="Nuevo equipo"/><button class="probtn" onclick="altaEquipo()">Agregar equipo</button><button class="probtn" onclick="generarCalendario()">Generar todos contra todos</button></div><div id="equiposLista"></div><div id="calendarioLista"></div><h3 class="font-bold">Encuentros archivados</h3><div id="archivoLista"></div></section>
-<div class="space-y-6" id="seccion-pestaña-anotar">
+<div class="space-y-6" id="seccion-pestaña-anotar"><section id="score-top" aria-label="Marcador de carreras"><div class="score-team"><label for="score-name-v">VISITANTE</label><input id="score-name-v" maxlength="80" onchange="nombreRapido('visitante',this.value)" aria-label="Nombre visitante"/><strong id="score-run-v">0</strong></div><span class="score-separator">—</span><div class="score-team"><label for="score-name-l">LOCAL</label><input id="score-name-l" maxlength="80" onchange="nombreRapido('local',this.value)" aria-label="Nombre local"/><strong id="score-run-l">0</strong></div></section><div id="match-controls"><span id="match-inning">Entrada 1 · Alta</span><button class="probtn" onclick="deshacer()">↶ Deshacer</button><button id="finish-top" onclick="finalizarPartidoYRegistrarRecord()">Finalizar partido</button><span id="finish-status" role="status"></span></div>
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6" id="game-grid"><div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5" id="game-actions">
 <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-4">01 / REGISTRAR JUGADA</span>
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -693,7 +695,10 @@
             });
         }
 
+        window.nombreRapido=(lado,valor)=>{if(!listo)return;document.getElementById('input-name-'+lado).value=valor;actualizarNombresEquipos();};
         function sincronizarPizarraUI() {
+            for(const [short,key] of [['v','Visitante'],['l','Local']]){const el=document.getElementById('score-name-'+short);if(document.activeElement!==el)el.value=estadoJuego['nombre'+key];document.getElementById('score-run-'+short).textContent=estadoJuego['carreras'+key];}
+            document.getElementById('match-inning').textContent='Entrada '+estadoJuego.inningActual+' · '+(estadoJuego.esParteAlta?'Alta':'Baja');
             document.getElementById('carreras-local').innerText = estadoJuego.carrerasLocal;
             document.getElementById('carreras-visitante').innerText = estadoJuego.carrerasVisitante;
             document.getElementById('hits-visitante').innerText = estadoJuego.hitsVisitante;
@@ -779,10 +784,10 @@
             sincronizarVistaAnotadorCompleto(); guardarEnCloudPrivado();
         };
 
-        window.finalizarPartidoYRegistrarRecord = function () {
+        window.finalizarPartidoYRegistrarRecord = async function () {
             if(!listo)return;
             if (estadoJuego.carrerasLocal === estadoJuego.carrerasVisitante) { alert("No se permiten empates."); return; }
-            if (!confirm("¿Deseas cerrar el encuentro?")) return;
+            if (!confirm(`Finalizar partido en la entrada ${estadoJuego.inningActual} (${estadoJuego.esParteAlta?'alta':'baja'})?\n${estadoJuego.nombreVisitante} ${estadoJuego.carrerasVisitante} - ${estadoJuego.carrerasLocal} ${estadoJuego.nombreLocal}\nSe guardará el resultado y se reiniciará el marcador.`)) return;
 
             recordar(); archivo.push({id:crypto.randomUUID(),fecha:new Date().toISOString(),estado:JSON.parse(JSON.stringify(estadoJuego)),visitante:JSON.parse(JSON.stringify(lineupVisitante)),local:JSON.parse(JSON.stringify(lineupLocal))});
             recordsEquipos.visitante.j++; recordsEquipos.local.j++;
@@ -810,10 +815,9 @@
                 local: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 }
             };
 
-            guardarEnCloudPrivado();
-            actualizarTablaPosicionesUI();
-            sincronizarVistaAnotadorCompleto();
-            cambiarPestaña('anotar');
+            const btn=document.getElementById('finish-top');btn.disabled=true;
+            actualizarTablaPosicionesUI();sincronizarVistaAnotadorCompleto();vistaPro('anotar');panelExtra();
+            try{await guardarEnCloudPrivado();document.getElementById('finish-status').textContent=document.getElementById('sync').textContent==='Guardado'?'Partido finalizado y guardado en el historial.':'Partido cerrado localmente; verifica el estado de guardado antes de salir.';}finally{btn.disabled=false;}
         };
 
         window.renderizarTablaHistorial = function () {
